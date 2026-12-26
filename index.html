@@ -13,7 +13,23 @@ button{cursor:pointer}button[aria-pressed=true],.go{background:var(--fg);color:v
 input:not([type=checkbox]),textarea,.go,img{width:100%}nav{display:flex;gap:8px;margin-top:20px}img{border:1px solid var(--ln);margin:12px 0}
 .hp{position:absolute;opacity:0;pointer-events:none;width:1px!important;height:1px;padding:0;border:0}.dots{display:flex;gap:8px;margin-top:24px}.dots i{width:8px;height:8px;border-radius:9px;background:var(--ln)}.dots .on{background:#3B82F6;width:32px}
 .me{display:flex;gap:14px;align-items:flex-end;margin:14px 0}.me .f{flex:none;width:130px;height:150px;background:#DCDCDC;border-radius:4px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}.me img{width:100%;height:100%;object-fit:contain;object-position:bottom;border:0;margin:0}.me p{color:var(--fg);border-inline-start:2.4px solid #3B82F6;padding-inline-start:12px}
-</style></head><body><main><header><svg viewBox="0 0 1076 1000" aria-hidden="true" fill="currentColor"><circle id="artelligence-dot" cx="124.80" cy="793.85" r="124.80"/><path pathLength="1" id="artelligence-stroke" d="M 404.16,11.80 C 413.44,-4.40 436.91,-4.09 445.76,12.34 L 888.70,834.83 C 921.86,896.41 968.00,987.50 1073.25,992.50 C 1076.00,994.00 1075.00,1000.00 1069.50,1000.00 L 788.45,1000.00 C 711.66,1000.00 641.07,957.84 604.66,890.23 L 279.88,287.14 C 269.83,268.48 270.12,245.95 280.65,227.55 Z"/></svg><b>ARTELLIGENCE</b></header><div id="m"></div></main>
+
+:root{--gl:rgba(255,255,255,.42);--rim:rgba(255,255,255,.9);--edge:rgba(10,10,10,.14);--blob:#0A0A0A}
+@media(prefers-color-scheme:dark){:root{--gl:rgba(255,255,255,.07);--rim:rgba(255,255,255,.3);--edge:rgba(255,255,255,.13);--blob:#fff}}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.bg i{position:absolute;border-radius:999px;filter:blur(28px);animation:drift 16s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:150px;height:150px;background:#3B82F6;opacity:.55;bottom:12%;left:-30px}
+.bg i:nth-child(2){width:90px;height:620px;background:var(--blob);opacity:.16;top:6%;right:14%;rotate:-33.1deg;animation-delay:-6s}
+.bg i:nth-child(3){width:220px;height:220px;background:#3B82F6;opacity:.3;top:-60px;right:-60px;animation-delay:-11s}
+@keyframes drift{to{translate:40px -50px}}
+.chips button,textarea,input:not([type=checkbox]),nav button,.go,.me,label,img[alt^="أكل"]{background:linear-gradient(135deg,var(--gl),transparent 60%),var(--gl);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--rim),inset 0 -1px 0 var(--edge),0 10px 30px rgba(0,0,0,.14);border-radius:18px}
+button{transition:transform .3s cubic-bezier(.3,1.7,.5,1)}button:hover{transform:translateY(-2px)}button:active{transform:scale(.95)}
+.chips button,nav button,.go{border-radius:99px}.me{padding:10px;align-items:center}.me .f{border-radius:14px}label{display:block;padding:12px 14px;margin-top:10px}
+button[aria-pressed=true],.go{background:color-mix(in srgb,var(--fg) 88%,transparent);color:var(--bg);border-color:var(--rim)}button:disabled{opacity:.45}
+a.go{display:block;text-align:center;text-decoration:none;padding:12px;margin-top:16px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.chips button,textarea,input,nav button,.me,label{background:var(--bg)}}
+@media(prefers-reduced-transparency:reduce){.bg{display:none}.chips button:not([aria-pressed=true]),textarea,input,nav button:not(.go),.me,label{background:var(--bg);backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){.bg i{animation:none}button{transition:none}}
+</style></head><body><div class="bg" aria-hidden="true"><i></i><i></i><i></i></div><main><header><svg viewBox="0 0 1076 1000" aria-hidden="true" fill="currentColor"><circle id="artelligence-dot" cx="124.80" cy="793.85" r="124.80"/><path pathLength="1" id="artelligence-stroke" d="M 404.16,11.80 C 413.44,-4.40 436.91,-4.09 445.76,12.34 L 888.70,834.83 C 921.86,896.41 968.00,987.50 1073.25,992.50 C 1076.00,994.00 1075.00,1000.00 1069.50,1000.00 L 788.45,1000.00 C 711.66,1000.00 641.07,957.84 604.66,890.23 L 279.88,287.14 C 269.83,268.48 270.12,245.95 280.65,227.55 Z"/></svg><b>ARTELLIGENCE</b></header><div id="m"></div></main>
 <script>
 // رابط Apps Script Web App
 const API="https://script.google.com/macros/s/AKfycbzcjOmnmrpcaHVBbLKQJMIAChQdk2sQ7BE88B7MUcG-1Kms3SFcvKWSWSGfhm36lZpm1Q/exec";
@@ -32,7 +48,7 @@ const key=()=>Object.keys(TIME).find(k=>TIME[k][0]===S.a.time)||"other";
 const go=i=>{S.i=i;draw();const h=m.querySelector("h1");h.tabIndex=-1;h.focus()};
 function draw(){m.textContent="";
 if(S.i<0){el("h1","أسبوعك راح في إيه؟");me("hi","أنا أحمد، وعايز أعرف أسبوعك راح في إيه.");el("p","4 أسئلة، وبعدها خريطة صغيرة وتجربة واحدة مع AI. مش امتحان.");btn("يلا",()=>go(0),m,"go");return}
-if(S.i>4){el("h1","وصلت، شكرًا على الوقت");el("p","التجربة الصغيرة: "+TIME[key()][1]);return}
+if(S.i>4){el("h1","وصلت، شكرًا على الوقت");el("p","التجربة الصغيرة: "+TIME[key()][1]);el("p","نتناقش في خريطتك؟ الرسالة جاهزة، وناقص بس الإرسال.");el("a","ابعتلي على واتساب",{className:"go",target:"_blank",rel:"noopener",href:"https://wa.me/201008547934?text="+encodeURIComponent("أهلا أحمد، مليت استبيان «خريطة وقتك». أكتر حاجة أكلت وقتي: "+S.a.time+". نفسي نتناقش.")});return}
 const d=el("div","",{className:"dots",ariaLabel:"خطوة "+(S.i+1)+" من 5"});for(let n=0;n<5;n++)el("i","",{className:n===S.i?"on":""},d);
 const q=Q[S.i];if(q){const[k,title,opts,more]=q;el("h1",title);const c=el("div","",{className:"chips"});
 let next;for(const o of opts){const b=btn(o,()=>{S.a[k]=o;[...c.children].forEach(x=>x.setAttribute("aria-pressed",x===b));next.disabled=false},c);b.setAttribute("aria-pressed",S.a[k]===o)}
