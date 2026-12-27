@@ -48,7 +48,7 @@ const key=()=>Object.keys(TIME).find(k=>TIME[k][0]===S.a.time)||"other";
 const go=i=>{S.i=i;draw();const h=m.querySelector("h1");h.tabIndex=-1;h.focus()};
 function draw(){m.textContent="";
 if(S.i<0){el("h1","أسبوعك راح في إيه؟");me("hi","أنا أحمد، وعايز أعرف أسبوعك راح في إيه.");el("p","4 أسئلة، وبعدها خريطة صغيرة وتجربة واحدة مع AI. مش امتحان.");btn("يلا",()=>go(0),m,"go");return}
-if(S.i>4){el("h1","وصلت، شكرًا على الوقت");el("p","التجربة الصغيرة: "+TIME[key()][1]);el("p","نتناقش في خريطتك؟ الرسالة جاهزة، وناقص بس الإرسال.");el("a","ابعتلي على واتساب",{className:"go",target:"_blank",rel:"noopener",href:"https://wa.me/201008547934?text="+encodeURIComponent("أهلا أحمد، مليت استبيان «خريطة وقتك». أكتر حاجة أكلت وقتي: "+S.a.time+". نفسي نتناقش.")});return}
+if(S.i>4){el("h1","وصلت، شكرًا على الوقت");el("p","التجربة الصغيرة: "+TIME[key()][1]);el("p","نتناقش في خريطتك؟ الرسالة جاهزة، وناقص بس الإرسال.");el("a","ابعتلي على واتساب",{className:"go",target:"_blank",rel:"noopener",href:"https://wa.me/201501656010?text="+encodeURIComponent("أهلا أحمد، مليت استبيان «خريطة وقتك». أكتر حاجة أكلت وقتي: "+S.a.time+". نفسي نتناقش.")});return}
 const d=el("div","",{className:"dots",ariaLabel:"خطوة "+(S.i+1)+" من 5"});for(let n=0;n<5;n++)el("i","",{className:n===S.i?"on":""},d);
 const q=Q[S.i];if(q){const[k,title,opts,more]=q;el("h1",title);const c=el("div","",{className:"chips"});
 let next;for(const o of opts){const b=btn(o,()=>{S.a[k]=o;[...c.children].forEach(x=>x.setAttribute("aria-pressed",x===b));next.disabled=false},c);b.setAttribute("aria-pressed",S.a[k]===o)}
