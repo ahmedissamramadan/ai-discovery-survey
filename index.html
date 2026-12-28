@@ -17,35 +17,145 @@
 <meta name="theme-color" content="#0A0A0A">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0A0A'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%233B82F6'/%3E%3C/svg%3E">
 <meta name="claude:search" content="A five-step Arabic survey about what took your time this week. It ends with a small black and white map you can save as an image, with one AI experiment to try.">
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#F5F4F0;--fg:#0A0A0A;--mu:#52525B;--ln:#80808a}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0A0A0A;--fg:#fff;--mu:#b4b4bd;--ln:#6b6b75}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:300 17px/1.7 Alexandria,Tahoma,sans-serif}
-main{max-width:520px;margin:auto;padding:24px 20px}h1{font-size:1.7rem;line-height:1.6;margin:20px 0 8px}
-header{display:flex;direction:ltr;gap:10px;align-items:center}header svg{width:28px}p{color:var(--mu);margin:8px 0}
-button,input,textarea{font:inherit;color:inherit;background:transparent;border:1px solid var(--ln);border-radius:4px;padding:10px 16px}
-button{cursor:pointer}button[aria-pressed=true],.go{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-:focus-visible{outline:2.4px solid #3B82F6}h1:focus{outline:none}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-input:not([type=checkbox]),textarea,.go,img{width:100%}nav{display:flex;gap:8px;margin-top:20px}img{border:1px solid var(--ln);margin:12px 0}
-.hp{position:absolute;opacity:0;pointer-events:none;width:1px!important;height:1px;padding:0;border:0}.dots{display:flex;gap:8px;margin-top:24px}.dots i{width:8px;height:8px;border-radius:9px;background:var(--ln)}.dots .on{background:#3B82F6;width:32px}
-.me{display:flex;gap:14px;align-items:flex-end;margin:14px 0}.me .f{flex:none;width:130px;height:150px;background:#DCDCDC;border-radius:4px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}.me img{width:100%;height:100%;object-fit:contain;object-position:bottom;border:0;margin:0}.me p{color:var(--fg);border-inline-start:2.4px solid #3B82F6;padding-inline-start:12px}
-
-:root{--gl:rgba(255,255,255,.42);--rim:rgba(255,255,255,.9);--edge:rgba(10,10,10,.14);--blob:#0A0A0A}
-@media(prefers-color-scheme:dark){:root{--gl:rgba(255,255,255,.07);--rim:rgba(255,255,255,.3);--edge:rgba(255,255,255,.13);--blob:#fff}}
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.bg i{position:absolute;border-radius:999px;filter:blur(28px);animation:drift 16s ease-in-out infinite alternate}
-.bg i:nth-child(1){width:150px;height:150px;background:#3B82F6;opacity:.55;bottom:12%;left:-30px}
-.bg i:nth-child(2){width:90px;height:620px;background:var(--blob);opacity:.16;top:6%;right:14%;rotate:-33.1deg;animation-delay:-6s}
-.bg i:nth-child(3){width:220px;height:220px;background:#3B82F6;opacity:.3;top:-60px;right:-60px;animation-delay:-11s}
-@keyframes drift{to{translate:40px -50px}}
-.chips button,textarea,input:not([type=checkbox]),nav button,.go,.me,label,img[alt^="أكل"]{background:linear-gradient(135deg,var(--gl),transparent 60%),var(--gl);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--rim),inset 0 -1px 0 var(--edge),0 10px 30px rgba(0,0,0,.14);border-radius:18px}
-button{transition:transform .3s cubic-bezier(.3,1.7,.5,1)}button:hover{transform:translateY(-2px)}button:active{transform:scale(.95)}
-.chips button,nav button,.go{border-radius:99px}.me{padding:10px;align-items:center}.me .f{border-radius:14px}label{display:block;padding:12px 14px;margin-top:10px}
-button[aria-pressed=true],.go{background:color-mix(in srgb,var(--fg) 88%,transparent);color:var(--bg);border-color:var(--rim)}button:disabled{opacity:.45}
-a.go{display:block;text-align:center;text-decoration:none;padding:12px;margin-top:16px}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.chips button,textarea,input,nav button,.me,label{background:var(--bg)}}
-@media(prefers-reduced-transparency:reduce){.bg{display:none}.chips button:not([aria-pressed=true]),textarea,input,nav button:not(.go),.me,label{background:var(--bg);backdrop-filter:none}}
-@media(prefers-reduced-motion:reduce){.bg i{animation:none}button{transition:none}}
+:root{
+  color-scheme:light;
+  --bg:#F5F4F0;--fg:#0A0A0A;--mu:#52525B;--ln:rgba(10,10,10,.16);
+  --ac:#3B82F6;--err:#DC2626;
+  --gl:rgba(255,255,255,.52);--rim:rgba(255,255,255,.92);--edge:rgba(10,10,10,.12);--blob:#0A0A0A;
+  --sh:0 12px 34px rgba(0,0,0,.09)
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0A0A0A;--fg:#F9FAFB;--mu:#A1A1AA;--ln:rgba(255,255,255,.16);
+    --ac:#60A5FA;--err:#F87171;
+    --gl:rgba(255,255,255,.08);--rim:rgba(255,255,255,.26);--edge:rgba(255,255,255,.14);--blob:#FFFFFF;
+    --sh:0 16px 40px rgba(0,0,0,.42)
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font:400 17px/1.72 "Alexandria","Segoe UI",Tahoma,sans-serif;
+  min-height:100dvh;-webkit-font-smoothing:antialiased
+}
+main{max-width:540px;margin:auto;padding:28px 20px 68px}
+header{
+  display:flex;direction:ltr;gap:10px;align-items:center;
+  padding-bottom:14px;border-bottom:1px solid var(--edge);margin-bottom:6px
+}
+header svg{width:28px;height:auto;flex:none}
+header b{font-weight:700;font-size:15px;letter-spacing:.14em}
+#m{animation:stepIn .32s cubic-bezier(.22,1,.36,1)}
+@keyframes stepIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{
+  font-size:clamp(1.65rem,5vw,2.05rem);font-weight:800;
+  line-height:1.42;letter-spacing:-.015em;margin:22px 0 10px
+}
+h2{
+  font-size:1.35rem;font-weight:700;line-height:1.45;
+  margin:30px 0 10px
+}
+h1:focus,h2:focus{outline:none}
+p{color:var(--mu);margin:8px 0;font-weight:400}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13.5px;font-weight:500;color:var(--fg);
+  padding:6px 14px;border-radius:999px;margin:14px 0 4px;
+  background:var(--gl);border:1px solid var(--edge);
+  box-shadow:inset 0 1px 0 var(--rim)
+}
+.eyebrow i{width:8px;height:8px;border-radius:999px;background:#3B82F6;display:inline-block}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:999px;filter:blur(42px);animation:drift 18s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:200px;height:200px;background:#3B82F6;opacity:.42;bottom:10%;left:-50px}
+.bg i:nth-child(2){width:100px;height:640px;background:var(--blob);opacity:.12;top:6%;right:14%;rotate:-33.1deg;animation-delay:-6s}
+.bg i:nth-child(3){width:260px;height:260px;background:#3B82F6;opacity:.26;top:-80px;right:-70px;animation-delay:-11s}
+@keyframes drift{to{translate:38px -46px}}
+button,input,textarea{
+  font:inherit;color:inherit;background:transparent;
+  border:1px solid var(--edge);border-radius:16px;padding:12px 18px
+}
+button{cursor:pointer;font-weight:500;transition:transform .24s cubic-bezier(.3,1.6,.5,1),background-color .2s,border-color .2s,opacity .2s}
+button:hover:not(:disabled){transform:translateY(-2px)}
+button:active:not(:disabled){transform:scale(.96)}
+:focus-visible{outline:2.5px solid #3B82F6;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 16px}
+.chips button,textarea,input:not([type=checkbox]),nav button,.go,.me,.exp,label,img.map{
+  background:linear-gradient(135deg,var(--gl),transparent 65%),var(--gl);
+  -webkit-backdrop-filter:blur(18px) saturate(175%);
+  backdrop-filter:blur(18px) saturate(175%);
+  border:1px solid var(--edge);
+  box-shadow:inset 0 1px 0 var(--rim),inset 0 -1px 0 var(--edge),var(--sh);
+}
+.chips button,nav button,.go,.dl{border-radius:999px}
+.chips button[aria-pressed=true],.go{
+  background:var(--fg);color:var(--bg);border-color:var(--fg);
+  font-weight:600;box-shadow:0 10px 26px rgba(0,0,0,.22)
+}
+.go{width:100%;padding:14px 20px;font-size:17px;margin-top:16px}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+nav{display:flex;gap:10px;margin-top:22px;align-items:stretch}
+nav button{margin-top:0!important}
+nav button:first-child{flex:0 0 auto;min-width:96px}
+nav .go{flex:1}
+input:not([type=checkbox]),textarea{width:100%;font-size:16px;font-weight:400}
+textarea{min-height:92px;resize:vertical;margin-top:4px}
+input::placeholder,textarea::placeholder{color:var(--mu);opacity:.85}
+img.map{width:100%;height:auto;display:block;border-radius:22px;margin:14px 0 10px;padding:0}
+.dl-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 8px}
+.dl-row small{color:var(--mu);font-size:13.5px}
+.dl{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:8px 16px;font-size:14px;font-weight:600;
+  color:var(--fg);text-decoration:none;
+  background:var(--gl);border:1px solid var(--edge);
+  box-shadow:inset 0 1px 0 var(--rim);
+  transition:transform .2s
+}
+.dl:hover{transform:translateY(-1px)}
+.hp{position:absolute;opacity:0;pointer-events:none;width:1px!important;height:1px;padding:0;border:0}
+.step-meta{display:flex;align-items:center;justify-content:space-between;margin-top:22px;font-size:13px;color:var(--mu);font-weight:500}
+.dots{display:flex;gap:7px;align-items:center}
+.dots i{width:8px;height:8px;border-radius:9px;background:var(--ln);transition:width .28s ease,background-color .28s ease}
+.dots i.done{background:color-mix(in srgb,#3B82F6 48%,var(--ln))}
+.dots i.on{background:#3B82F6;width:30px}
+.me{display:flex;gap:14px;align-items:center;margin:16px 0;padding:12px;border-radius:22px}
+.me .f{flex:none;width:116px;height:132px;background:#DCDCDC;border-radius:16px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.me img{width:100%;height:100%;object-fit:contain;object-position:bottom;border:0;margin:0;display:block}
+.me p{color:var(--fg);font-size:16.5px;font-weight:500;line-height:1.65;border-inline-start:3px solid #3B82F6;padding-inline-start:13px;margin:0}
+.exp{
+  border-radius:18px;padding:16px 18px;margin:10px 0 20px;
+  border-inline-start:4px solid #3B82F6;color:var(--fg);
+  font-size:16.5px;font-weight:500;line-height:1.72
+}
+label.ck{
+  display:flex;align-items:flex-start;gap:10px;padding:13px 15px;margin-top:12px;
+  border-radius:18px;font-size:14.5px;line-height:1.65;color:var(--fg);cursor:pointer;
+  transition:border-color .2s,box-shadow .2s
+}
+label.ck input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:#3B82F6;cursor:pointer}
+label.ck.bad{border-color:var(--err);box-shadow:0 0 0 3px color-mix(in srgb,var(--err) 18%,transparent)}
+.err{color:var(--err);font-size:14.5px;font-weight:600;margin:10px 0 0;min-height:0}
+.err:empty{display:none}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+a.go{display:block;text-align:center;text-decoration:none;padding:14px 20px;margin-top:18px}
+.hint{font-size:14px;color:var(--mu);margin:8px 0 2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .chips button,textarea,input,nav button,.me,.exp,label.ck{background:var(--bg)}
+}
+@media(prefers-reduced-transparency:reduce){
+  .bg{display:none}
+  .chips button:not([aria-pressed=true]),textarea,input,nav button:not(.go),.me,.exp,label.ck{background:var(--bg);backdrop-filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .bg i,#m{animation:none}button,.dl{transition:none}
+}
 </style></head><body><div class="bg" aria-hidden="true"><i></i><i></i><i></i></div><main><header><svg viewBox="0 0 1076 1000" aria-hidden="true" fill="currentColor"><circle id="artelligence-dot" cx="124.80" cy="793.85" r="124.80"/><path pathLength="1" id="artelligence-stroke" d="M 404.16,11.80 C 413.44,-4.40 436.91,-4.09 445.76,12.34 L 888.70,834.83 C 921.86,896.41 968.00,987.50 1073.25,992.50 C 1076.00,994.00 1075.00,1000.00 1069.50,1000.00 L 788.45,1000.00 C 711.66,1000.00 641.07,957.84 604.66,890.23 L 279.88,287.14 C 269.83,268.48 270.12,245.95 280.65,227.55 Z"/></svg><b>ARTELLIGENCE</b></header><div id="m"></div></main>
 <script>
 // رابط Apps Script Web App
@@ -59,32 +169,110 @@ const Q=[
 ["tried","فيه تجربة مع AI في الحاجة دي؟",["لسه","أيوه ومانفعش","بيساعد شوية","بيساعد جدًا"],"إيه اللي حصل؟ (اختياري)"],
 ["gain","ولو الوقت ده رجع، هيروح فين؟",["شغل أهم","زيادة الدخل","تعلم حاجة","راحة وأهل"]]];
 let S={a:{},i:-1,c:"",ok:false};const m=document.getElementById("m");
-function el(t,x,p,to=m){const e=Object.assign(document.createElement(t),p);if(x)e.textContent=x;to.append(e);return e}
+function el(t,x,p={},to=m){const e=Object.assign(document.createElement(t),p);if(x)e.textContent=x;to.append(e);return e}
 const btn=(t,f,to,c="")=>el("button",t,{type:"button",onclick:f,className:c},to);
 const key=()=>Object.keys(TIME).find(k=>TIME[k][0]===S.a.time)||"other";
-const go=i=>{S.i=i;draw();const h=m.querySelector("h1");h.tabIndex=-1;h.focus()};
-function draw(){m.textContent="";
-if(S.i<0){el("h1","أسبوعك راح في إيه؟");me("hi","أنا أحمد، وعايز أعرف أسبوعك راح في إيه.");el("p","4 أسئلة، وبعدها خريطة صغيرة وتجربة واحدة مع AI. مش امتحان.");btn("يلا",()=>go(0),m,"go");return}
-if(S.i>4){el("h1","وصلت، شكرًا على الوقت");el("p","التجربة الصغيرة: "+TIME[key()][1]);el("p","نتناقش في خريطتك؟ الرسالة جاهزة، وناقص بس الإرسال.");el("a","ابعتلي على واتساب",{className:"go",target:"_blank",rel:"noopener",href:"https://wa.me/201501656010?text="+encodeURIComponent("أهلا أحمد، مليت استبيان «خريطة وقتك». أكتر حاجة أكلت وقتي: "+S.a.time+". نفسي نتناقش.")});return}
-const d=el("div","",{className:"dots",ariaLabel:"خطوة "+(S.i+1)+" من 5"});for(let n=0;n<5;n++)el("i","",{className:n===S.i?"on":""},d);
-const q=Q[S.i];if(q){const[k,title,opts,more]=q;el("h1",title);const c=el("div","",{className:"chips"});
-let next;for(const o of opts){const b=btn(o,()=>{S.a[k]=o;[...c.children].forEach(x=>x.setAttribute("aria-pressed",x===b));next.disabled=false},c);b.setAttribute("aria-pressed",S.a[k]===o)}
-if(more)el("textarea","",{value:S.a[k+"_note"]||"",placeholder:more,ariaLabel:more,maxLength:800,oninput:e=>S.a[k+"_note"]=e.target.value});
-const n=el("nav");btn("رجوع",()=>go(S.i-1),n);next=btn("التالي",()=>go(S.i+1),n,"go");next.disabled=!S.a[k]}
-else last()}
-function picture(){const c=document.createElement("canvas");c.width=1080;c.height=1080;const x=c.getContext("2d");x.fillStyle="#0A0A0A";x.fillRect(0,0,1080,1080);
-x.direction="rtl";x.textAlign="right";x.strokeStyle=x.fillStyle="#fff";x.lineWidth=5;x.beginPath();x.moveTo(960,250);x.lineTo(960,850);x.stroke();
-[["اللي أكل الوقت",S.a.time,250],["التجربة مع AI",S.a.tried,550],["الوقت هيروح لـ",S.a.gain,850]].forEach(([a,b,y])=>{x.beginPath();x.arc(960,y,18,0,7);x.fill();x.font="300 34px Alexandria,Tahoma";x.fillText(a,900,y-20);x.font="700 56px Alexandria,Tahoma";x.fillText(b,900,y+55)});
-x.font="700 44px Alexandria,Tahoma";x.fillText("خريطة وقتي",960,120);x.direction="ltr";x.textAlign="left";x.font="700 30px sans-serif";x.fillText("ARTELLIGENCE",80,1010);return c.toDataURL()}
-function last(){el("h1","خريطتك");el("img","",{src:picture(),alt:`أكل الوقت: ${S.a.time}. التجربة: ${S.a.tried}. الوقت هيروح لـ: ${S.a.gain}`});
-el("p","لحفظ الصورة: ضغطة مطولة أو كليك يمين.");el("h1","تجربة واحدة الأسبوع ده");me("go","لو هبدأ من مكانك، هجرب دي:");el("p",TIME[key()][1]);
-el("input","",{value:S.c,maxLength:120,placeholder:"إيميل أو واتساب (اختياري)",ariaLabel:"إيميل أو واتساب",oninput:e=>S.c=e.target.value});
-const hp=el("input","",{className:"hp",tabIndex:-1,autocomplete:"off",ariaHidden:"true"});
-const l=el("label");const ck=el("input","",{type:"checkbox",checked:S.ok,onchange:e=>S.ok=e.target.checked},l);l.append(" موافقة على حفظ الإجابات، والتواصل لو فيه بيانات. لمسح بياناتك: واتساب ‎+201501656010.");
-const err=el("p","",{role:"alert"}),n=el("nav");btn("رجوع",()=>go(3),n);
-const send=btn("إرسال",async()=>{if(!S.ok){ck.focus();return err.textContent="محتاجين علامة الموافقة الأول."}
-if(!API)return err.textContent="دي نسخة تجربة: الإرسال لسه متفعلش.";send.disabled=true;
-try{const r=await(await fetch(API,{method:"POST",body:JSON.stringify({...S.a,contact:S.c,website:hp.value})})).json();if(!r.ok)throw 0;go(5)}
-catch(e){send.disabled=false;err.textContent="الإرسال ماتمش. ممكن نحاول تاني."}},n,"go")}
+const go=i=>{S.i=i;draw();window.scrollTo({top:0,behavior:"smooth"});const h=m.querySelector("h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
+function draw(){
+  m.textContent="";
+  m.style.animation="none";void m.offsetWidth;m.style.animation="";
+  if(S.i<0){
+    const eb=el("div","",{className:"eyebrow"});el("i","",{},eb);eb.append("4 اختيارات · أقل من دقيقة · بدون تسجيل");
+    el("h1","دقيقة من وقتك.. وهترجعلك ساعات");
+    me("hi","أنا أحمد، وعايز أعرف أسبوعك راح في إيه.");
+    el("p","4 أسئلة بسيطة تشوف بيها وقتك بيضيع فين، وتطلع بصورة لخريطتك وتجربة AI واحدة على مقاسك. مش امتحان.");
+    btn("يلا نبدأ",()=>go(0),m,"go");
+    return;
+  }
+  if(S.i>4){
+    el("h1","وصلت، شكرًا على وقتك");
+    me("go","التجربة الصغيرة اللي هترجعلك جزء من وقتك الأسبوع ده:");
+    el("div",TIME[key()][1],{className:"exp"});
+    el("p","نتناقش في خريطتك؟ الرسالة جاهزة، وناقص بس الإرسال.");
+    el("a","ابعتلي على واتساب",{className:"go",target:"_blank",rel:"noopener",href:"https://wa.me/201501656010?text="+encodeURIComponent("أهلا أحمد، مليت استبيان «خريطة وقتك». أكتر حاجة أكلت وقتي: "+S.a.time+". نفسي نتناقش.")});
+    return;
+  }
+  const sm=el("div","",{className:"step-meta"});
+  el("span","خطوة "+(S.i+1)+" من 5",{},sm);
+  const d=el("div","",{className:"dots",role:"img",ariaLabel:"خطوة "+(S.i+1)+" من 5"},sm);
+  for(let n=0;n<5;n++)el("i","",{className:n===S.i?"on":(n<S.i?"done":"")},d);
+  const q=Q[S.i];
+  if(q){
+    const[k,title,opts,more]=q;
+    el("h1",title);
+    const c=el("div","",{className:"chips"});
+    let next;
+    for(const o of opts){
+      const b=btn(o,()=>{S.a[k]=o;[...c.children].forEach(x=>x.setAttribute("aria-pressed",x===b));next.disabled=false},c);
+      b.setAttribute("aria-pressed",S.a[k]===o);
+    }
+    if(more)el("textarea","",{value:S.a[k+"_note"]||"",placeholder:more,ariaLabel:more,maxLength:800,oninput:e=>S.a[k+"_note"]=e.target.value});
+    const n=el("nav");
+    btn("رجوع",()=>go(S.i-1),n);
+    next=btn("التالي",()=>go(S.i+1),n,"go");
+    next.disabled=!S.a[k];
+  } else last();
+}
+function picture(){
+  const c=document.createElement("canvas");c.width=1080;c.height=1080;
+  const x=c.getContext("2d");
+  x.fillStyle="#0A0A0A";x.fillRect(0,0,1080,1080);
+  const g1=x.createRadialGradient(960,120,20,960,120,420);
+  g1.addColorStop(0,"rgba(59,130,246,0.34)");g1.addColorStop(1,"rgba(59,130,246,0)");
+  x.fillStyle=g1;x.fillRect(0,0,1080,1080);
+  const g2=x.createRadialGradient(140,940,20,140,940,380);
+  g2.addColorStop(0,"rgba(59,130,246,0.22)");g2.addColorStop(1,"rgba(59,130,246,0)");
+  x.fillStyle=g2;x.fillRect(0,0,1080,1080);
+  x.direction="rtl";x.textAlign="right";
+  x.strokeStyle="rgba(255,255,255,0.6)";x.lineWidth=4;
+  x.beginPath();x.moveTo(952,275);x.lineTo(952,825);x.stroke();
+  [["اللي أكل الوقت",S.a.time,275,false],["التجربة مع AI",S.a.tried,550,true],["الوقت هيروح لـ",S.a.gain,825,false]].forEach(([a,b,y,ac])=>{
+    x.fillStyle=ac?"#3B82F6":"#FFFFFF";
+    x.beginPath();x.arc(952,y,ac?22:16,0,Math.PI*2);x.fill();
+    if(ac){x.strokeStyle="rgba(59,130,246,0.35)";x.lineWidth=14;x.stroke();}
+    x.fillStyle="#A1A1AA";x.font='400 32px Alexandria, Tahoma, sans-serif';x.fillText(a,892,y-22);
+    x.fillStyle="#FFFFFF";x.font='800 54px Alexandria, Tahoma, sans-serif';x.fillText(b,892,y+52);
+  });
+  x.fillStyle="#FFFFFF";x.font='800 46px Alexandria, Tahoma, sans-serif';x.fillText("خريطة وقتي",960,126);
+  x.direction="ltr";x.textAlign="left";
+  x.fillStyle="rgba(255,255,255,0.72)";x.font='700 28px Alexandria, sans-serif';x.fillText("ARTELLIGENCE",84,1004);
+  return c.toDataURL("image/png");
+}
+function last(){
+  el("h1","خريطتك جاهزة");
+  const src=picture();
+  el("img","",{src,className:"map",alt:`أكل الوقت: ${S.a.time}. التجربة: ${S.a.tried}. الوقت هيروح لـ: ${S.a.gain}`});
+  const dr=el("div","",{className:"dl-row"});
+  el("a","تحميل الصورة",{href:src,download:"khareetat-waqtak.png",className:"dl"},dr);
+  el("small","أو ضغطة مطولة لحفظها على الموبايل.",{},dr);
+  el("h2","تجربة واحدة الأسبوع ده");
+  me("go","لو هبدأ من مكانك، هجرب دي:");
+  el("div",TIME[key()][1],{className:"exp"});
+  el("p","لو تحب أتابع معاك أو أبعتلك أفكار قريبة من شغلك (اختياري):",{className:"hint"});
+  el("input","",{value:S.c,maxLength:120,placeholder:"إيميل أو واتساب (اختياري)",ariaLabel:"إيميل أو واتساب",oninput:e=>S.c=e.target.value});
+  const hp=el("input","",{className:"hp",tabIndex:-1,autocomplete:"off",ariaHidden:"true"});
+  const l=el("label","",{className:"ck"});
+  const err=el("p","",{className:"err",role:"alert"});
+  const ck=el("input","",{type:"checkbox",checked:S.ok,onchange:e=>{S.ok=e.target.checked;if(S.ok){l.classList.remove("bad");err.textContent=""}}},l);
+  const span=el("span","",{},l);
+  span.append("موافقة على حفظ الإجابات، والتواصل لو فيه بيانات. لمسح بياناتك: واتساب ");
+  el("span","+201501656010",{className:"ltr",dir:"ltr"},span);
+  span.append(".");
+  const n=el("nav");
+  btn("رجوع",()=>go(3),n);
+  const send=btn("إرسال",async()=>{
+    if(!S.ok){l.classList.add("bad");err.textContent="محتاجين علامة الموافقة الأول.";ck.focus();return}
+    if(!API){err.textContent="دي نسخة تجربة: الإرسال لسه متفعلش.";return}
+    send.disabled=true;send.textContent="جاري الإرسال...";err.textContent="";
+    try{
+      const r=await(await fetch(API,{method:"POST",body:JSON.stringify({...S.a,contact:S.c,website:hp.value})})).json();
+      if(!r.ok)throw 0;
+      go(5);
+    }catch(e){
+      send.disabled=false;send.textContent="إرسال";
+      err.textContent="الإرسال ماتمش. ممكن نحاول تاني.";
+    }
+  },n,"go");
+}
 draw();
 </script></body></html>
