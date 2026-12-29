@@ -225,6 +225,30 @@ label.ck.bad{border-color:var(--err);box-shadow:0 0 0 3px color-mix(in srgb,var(
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 a.go{display:block;text-align:center;text-decoration:none;padding:14px 20px;margin-top:18px}
 .hint{font-size:14px;color:var(--mu);margin:8px 0 2px}
+.sub-hint{font-size:13.5px;color:var(--ac);font-weight:500;margin:-4px 0 4px}
+.dots button{
+  padding:0;border:0;width:10px;height:10px;border-radius:999px;
+  background:var(--ln);cursor:pointer;min-width:0;overflow:visible;
+  transition:width .32s cubic-bezier(.3,1.5,.5,1),background-color .28s ease,transform .2s ease
+}
+.dots button:hover:not(:disabled){transform:scale(1.25)}
+.dots button.done{background:color-mix(in srgb,var(--ac) 58%,var(--ln))}
+.dots button.on{background:var(--ac);width:32px;box-shadow:0 0 12px var(--ac-glow)}
+.dots button:disabled{opacity:.42;cursor:default;transform:none}
+.exp-list{display:flex;flex-direction:column;gap:10px;margin:10px 0 20px}
+.exp-list .exp{margin:0}
+.exp-tag{display:block;font-size:12.5px;font-weight:700;color:var(--ac);margin-bottom:4px}
+.edit-bar{
+  display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px
+}
+.edit-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;font-size:13px;font-weight:500;border-radius:999px;
+  background:linear-gradient(145deg,var(--gl-hi),var(--gl));
+  border:1px solid var(--edge);color:var(--fg);
+  box-shadow:inset 0 1px 0 var(--rim)
+}
+.edit-pill:hover{border-color:color-mix(in srgb,var(--ac) 55%,var(--edge))}
 @media(max-width:420px){
   main{padding:18px 14px 56px}
   .stage{padding:22px 17px 20px;border-radius:26px}
@@ -255,54 +279,111 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
 }
 function me(k,t){const d=el("div","",{className:"me"});el("img","",{src:ME[k],alt:"أحمد عصام"},el("div","",{className:"f"},d));el("p",t,{},d)}
 const Q=[
-["time","إيه أكتر حاجة أكلت الوقت الأسبوع ده؟",Object.values(TIME).map(x=>x[0]),"تفاصيل أكتر (اختياري)"],
-["work","الشغل أو اليوم شكله إيه؟",["دراسة","وظيفة","شغل حر","بيزنس خاص","حاجة تانية"]],
-["tried","فيه تجربة مع AI في الحاجة دي؟",["لسه","أيوه ومانفعش","بيساعد شوية","بيساعد جدًا"],"إيه اللي حصل؟ (اختياري)"],
-["gain","ولو الوقت ده رجع، هيروح فين؟",["شغل أهم","زيادة الدخل","تعلم حاجة","راحة وأهل"]]];
-let S={a:{},i:-1,c:"",ok:false};const m=document.getElementById("m");
+["time","إيه أكتر حاجة أكلت الوقت الأسبوع ده؟",Object.values(TIME).map(x=>x[0]),"تفاصيل أكتر (اختياري)",true],
+["work","الشغل أو اليوم شكله إيه؟",["دراسة","وظيفة","شغل حر","بيزنس خاص","حاجة تانية"],null,true],
+["tried","فيه تجربة مع AI في الحاجة دي؟",["لسه","أيوه ومانفعش","بيساعد شوية","بيساعد جدًا"],"إيه اللي حصل؟ (اختياري)",false],
+["gain","ولو الوقت ده رجع، هيروح فين؟",["شغل أهم","زيادة الدخل","تعلم حاجة","راحة وأهل"],null,true]];
+const Q_LABEL={time:"اللي أكل الوقت",work:"شكل اليوم",tried:"التجربة مع AI",gain:"الوقت هيروح لـ"};
+let S={a:{},i:-1,max:0,c:"",ok:false};const m=document.getElementById("m");
 function el(t,x,p={},to=m){const e=Object.assign(document.createElement(t),p);if(x)e.textContent=x;to.append(e);return e}
 const btn=(t,f,to,c="")=>el("button",t,{type:"button",onclick:f,className:c},to);
-const key=()=>Object.keys(TIME).find(k=>TIME[k][0]===S.a.time)||"other";
-const go=i=>{S.i=i;draw();window.scrollTo({top:0,behavior:"smooth"});const h=m.querySelector("h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
+const arr=v=>Array.isArray(v)?v:(v?[v]:[]);
+const fmt=v=>arr(v).join("، ");
+const keys=()=>{const sel=arr(S.a.time);const ks=sel.map(t=>Object.keys(TIME).find(k=>TIME[k][0]===t)).filter(Boolean);return ks.length?ks:["other"]};
+const hasAns=k=>arr(S.a[k]).length>0;
+const go=i=>{S.i=i;if(i>S.max&&i<=4)S.max=i;draw();window.scrollTo({top:0,behavior:"smooth"});const h=m.querySelector("h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
+function drawDots(){
+  const sm=el("div","",{className:"step-meta"});
+  el("span","خطوة "+(S.i+1)+" من 5",{},sm);
+  const d=el("div","",{className:"dots",ariaLabel:"التنقل بين الخطوات"},sm);
+  for(let n=0;n<5;n++){
+    const canJump=n<=S.max||n===S.i;
+    const b=el("button","",{
+      type:"button",
+      className:n===S.i?"on":(n<S.i?"done":""),
+      ariaLabel:"الانتقال إلى خطوة "+(n+1)+(n===4?" (النتيجة)":""),
+      ariaCurrent:n===S.i?"step":"false",
+      disabled:!canJump,
+      onclick:()=>canJump&&go(n)
+    },d);
+  }
+}
 function draw(){
   m.textContent="";
   m.style.animation="none";void m.offsetWidth;m.style.animation="";
   if(S.i<0){
-    const eb=el("div","",{className:"eyebrow"});el("i","",{},eb);eb.append("4 اختيارات · أقل من دقيقة · بدون تسجيل");
+    const eb=el("div","",{className:"eyebrow"});el("i","",{},eb);eb.append("4 أسئلة · أقل من دقيقة · بدون تسجيل");
     el("h1","دقيقة من وقتك.. وهترجعلك ساعات");
     me("hi","أنا أحمد، وعايز أعرف أسبوعك راح في إيه.");
-    el("p","4 أسئلة بسيطة تشوف بيها وقتك بيضيع فين، وتطلع بصورة لخريطتك وتجربة AI واحدة على مقاسك. مش امتحان.");
+    el("p","4 أسئلة بسيطة (ممكن تختار أكتر من إجابة) تشوف بيها وقتك بيضيع فين، وتطلع بصورة لخريطتك وتجربة AI على مقاسك. مش امتحان.");
     btn("يلا نبدأ",()=>go(0),m,"go");
     return;
   }
   if(S.i>4){
     el("h1","وصلت، شكرًا على وقتك");
-    me("go","التجربة الصغيرة اللي هترجعلك جزء من وقتك الأسبوع ده:");
-    el("div",TIME[key()][1],{className:"exp"});
+    me("go",keys().length>1?"التجارب الصغيرة اللي هترجعلك جزء من وقتك الأسبوع ده:":"التجربة الصغيرة اللي هترجعلك جزء من وقتك الأسبوع ده:");
+    const list=el("div","",{className:"exp-list"});
+    keys().forEach(k=>{
+      const card=el("div","",{className:"exp"},list);
+      if(keys().length>1)el("span",TIME[k][0],{className:"exp-tag"},card);
+      card.append(TIME[k][1]);
+    });
     el("p","نتناقش في خريطتك؟ الرسالة جاهزة، وناقص بس الإرسال.");
-    el("a","ابعتلي على واتساب",{className:"go",target:"_blank",rel:"noopener",href:"https://wa.me/201501656010?text="+encodeURIComponent("أهلا أحمد، مليت استبيان «خريطة وقتك». أكتر حاجة أكلت وقتي: "+S.a.time+". نفسي نتناقش.")});
+    el("a","ابعتلي على واتساب",{className:"go",target:"_blank",rel:"noopener",href:"https://wa.me/201501656010?text="+encodeURIComponent("أهلا أحمد، مليت استبيان «خريطة وقتك». أكتر حاجة أكلت وقتي: "+fmt(S.a.time)+". نفسي نتناقش.")});
+    btn("رجوع لتعديل إجاباتي",()=>go(4),m,"go").style.cssText="background:transparent;color:var(--fg);border:1px solid var(--edge);box-shadow:none;margin-top:10px";
     return;
   }
-  const sm=el("div","",{className:"step-meta"});
-  el("span","خطوة "+(S.i+1)+" من 5",{},sm);
-  const d=el("div","",{className:"dots",role:"img",ariaLabel:"خطوة "+(S.i+1)+" من 5"},sm);
-  for(let n=0;n<5;n++)el("i","",{className:n===S.i?"on":(n<S.i?"done":"")},d);
+  drawDots();
   const q=Q[S.i];
   if(q){
-    const[k,title,opts,more]=q;
+    const[k,title,opts,more,multi]=q;
     el("h1",title);
+    if(multi)el("p","ممكن تختار أكتر من إجابة — واضغط تاني لإلغاء الاختيار.",{className:"sub-hint"});
     const c=el("div","",{className:"chips"});
     let next;
     for(const o of opts){
-      const b=btn(o,()=>{S.a[k]=o;[...c.children].forEach(x=>x.setAttribute("aria-pressed",x===b));next.disabled=false},c);
-      b.setAttribute("aria-pressed",S.a[k]===o);
+      const isSel=arr(S.a[k]).includes(o);
+      const b=btn(o,()=>{
+        if(multi){
+          const cur=arr(S.a[k]);
+          const idx=cur.indexOf(o);
+          if(idx>=0)cur.splice(idx,1);else cur.push(o);
+          S.a[k]=cur;
+          b.setAttribute("aria-pressed",String(cur.includes(o)));
+        }else{
+          S.a[k]=o;
+          [...c.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+        }
+        next.disabled=!hasAns(k);
+      },c);
+      b.setAttribute("aria-pressed",String(isSel));
     }
     if(more)el("textarea","",{value:S.a[k+"_note"]||"",placeholder:more,ariaLabel:more,maxLength:800,oninput:e=>S.a[k+"_note"]=e.target.value});
     const n=el("nav");
     btn("رجوع",()=>go(S.i-1),n);
-    next=btn("التالي",()=>go(S.i+1),n,"go");
-    next.disabled=!S.a[k];
+    next=btn(S.i===3?"شوف خريطتك":"التالي",()=>go(S.i+1),n,"go");
+    next.disabled=!hasAns(k);
   } else last();
+}
+function wrapText(ctx,text,maxWidth,maxLines=2){
+  const words=String(text||"").split(/\s+/);
+  const lines=[];let line="";
+  for(const w of words){
+    const test=line?line+" "+w:w;
+    if(ctx.measureText(test).width>maxWidth&&line){
+      lines.push(line);
+      line=w;
+      if(lines.length===maxLines-1)break;
+    }else line=test;
+  }
+  const used=lines.join(" ").split(/\s+/).filter(Boolean).length;
+  const rest=words.slice(lines.length?used:0).join(" ");
+  if(lines.length===maxLines-1&&rest){
+    let lastLine=rest;
+    while(ctx.measureText(lastLine+"…").width>maxWidth&&lastLine.length>3)lastLine=lastLine.slice(0,-1);
+    lines.push(lastLine===rest?rest:lastLine+"…");
+  }else if(line)lines.push(line);
+  return lines.slice(0,maxLines);
 }
 function picture(){
   const c=document.createElement("canvas");c.width=1080;c.height=1080;
@@ -316,13 +397,16 @@ function picture(){
   x.fillStyle=g2;x.fillRect(0,0,1080,1080);
   x.direction="rtl";x.textAlign="right";
   x.strokeStyle="rgba(255,248,236,0.58)";x.lineWidth=4;
-  x.beginPath();x.moveTo(952,275);x.lineTo(952,825);x.stroke();
-  [["اللي أكل الوقت",S.a.time,275,false],["التجربة مع AI",S.a.tried,550,true],["الوقت هيروح لـ",S.a.gain,825,false]].forEach(([a,b,y,ac])=>{
+  x.beginPath();x.moveTo(952,275);x.lineTo(952,805);x.stroke();
+  [["اللي أكل الوقت",fmt(S.a.time),275,false],["التجربة مع AI",fmt(S.a.tried),540,true],["الوقت هيروح لـ",fmt(S.a.gain),805,false]].forEach(([a,b,y,ac])=>{
     x.fillStyle=ac?"#F59E0B":"#FAF7F2";
     x.beginPath();x.arc(952,y,ac?22:16,0,Math.PI*2);x.fill();
     if(ac){x.strokeStyle="rgba(245,158,11,0.34)";x.lineWidth=14;x.stroke();}
     x.fillStyle="#A8A095";x.font='400 32px Alexandria, Tahoma, sans-serif';x.fillText(a,892,y-22);
-    x.fillStyle="#FAF7F2";x.font='800 54px Alexandria, Tahoma, sans-serif';x.fillText(b,892,y+52);
+    const fs=b.length>28?38:(b.length>18?44:54);
+    x.fillStyle="#FAF7F2";x.font=`800 ${fs}px Alexandria, Tahoma, sans-serif`;
+    const lines=wrapText(x,b,790,2);
+    lines.forEach((ln,idx)=>x.fillText(ln,892,y+46+(idx*(fs+14))));
   });
   x.fillStyle="#FAF7F2";x.font='800 46px Alexandria, Tahoma, sans-serif';x.fillText("خريطة وقتي",960,126);
   x.direction="ltr";x.textAlign="left";
@@ -332,13 +416,22 @@ function picture(){
 function last(){
   el("h1","خريطتك جاهزة");
   const src=picture();
-  el("img","",{src,className:"map",alt:`أكل الوقت: ${S.a.time}. التجربة: ${S.a.tried}. الوقت هيروح لـ: ${S.a.gain}`});
+  el("img","",{src,className:"map",alt:`أكل الوقت: ${fmt(S.a.time)}. التجربة: ${fmt(S.a.tried)}. الوقت هيروح لـ: ${fmt(S.a.gain)}`});
   const dr=el("div","",{className:"dl-row"});
   el("a","تحميل الصورة",{href:src,download:"khareetat-waqtak.png",className:"dl"},dr);
   el("small","أو ضغطة مطولة لحفظها على الموبايل.",{},dr);
-  el("h2","تجربة واحدة الأسبوع ده");
-  me("go","لو هبدأ من مكانك، هجرب دي:");
-  el("div",TIME[key()][1],{className:"exp"});
+  el("p","حابب تعدّل إجابة قبل الإرسال؟ اضغط عليها:",{className:"hint"});
+  const eb=el("div","",{className:"edit-bar"});
+  Q.forEach(([k],idx)=>{btn("✎ "+Q_LABEL[k],()=>go(idx),eb,"edit-pill")});
+  const ks=keys();
+  el("h2",ks.length>1?"تجارب عملية الأسبوع ده":"تجربة واحدة الأسبوع ده");
+  me("go",ks.length>1?"لو هبدأ من مكانك، هجرب دول:":"لو هبدأ من مكانك، هجرب دي:");
+  const list=el("div","",{className:"exp-list"});
+  ks.forEach(k=>{
+    const card=el("div","",{className:"exp"},list);
+    if(ks.length>1)el("span",TIME[k][0],{className:"exp-tag"},card);
+    card.append(TIME[k][1]);
+  });
   el("p","لو تحب أتابع معاك أو أبعتلك أفكار قريبة من شغلك (اختياري):",{className:"hint"});
   el("input","",{value:S.c,maxLength:120,placeholder:"إيميل أو واتساب (اختياري)",ariaLabel:"إيميل أو واتساب",oninput:e=>S.c=e.target.value});
   const hp=el("input","",{className:"hp",tabIndex:-1,autocomplete:"off",ariaHidden:"true"});
@@ -355,8 +448,18 @@ function last(){
     if(!S.ok){l.classList.add("bad");err.textContent="محتاجين علامة الموافقة الأول.";ck.focus();return}
     if(!API){err.textContent="دي نسخة تجربة: الإرسال لسه متفعلش.";return}
     send.disabled=true;send.textContent="جاري الإرسال...";err.textContent="";
+    const payload={
+      time:fmt(S.a.time),
+      time_note:S.a.time_note||"",
+      work:fmt(S.a.work),
+      tried:fmt(S.a.tried),
+      tried_note:S.a.tried_note||"",
+      gain:fmt(S.a.gain),
+      contact:S.c,
+      website:hp.value
+    };
     try{
-      const r=await(await fetch(API,{method:"POST",body:JSON.stringify({...S.a,contact:S.c,website:hp.value})})).json();
+      const r=await(await fetch(API,{method:"POST",body:JSON.stringify(payload)})).json();
       if(!r.ok)throw 0;
       go(5);
     }catch(e){
