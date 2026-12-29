@@ -124,7 +124,7 @@ h1{
 }
 h2{font-size:1.3rem;font-weight:700;line-height:1.45;margin:28px 0 10px;text-wrap:balance}
 h1:focus,h2:focus{outline:none}
-p{color:var(--mu);margin:8px 0;font-weight:400}
+p{color:var(--mu);margin:8px 0;font-weight:400;white-space:pre-line}
 .eyebrow{
   display:inline-flex;align-items:center;gap:8px;
   font-size:13px;font-weight:500;color:var(--fg);
@@ -218,6 +218,7 @@ label.ck{
   border-radius:20px;font-size:14.5px;line-height:1.65;color:var(--fg);cursor:pointer;
   transition:border-color .2s,box-shadow .2s
 }
+label.ck span{white-space:pre-line}
 label.ck input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--ac);cursor:pointer}
 label.ck.bad{border-color:var(--err);box-shadow:0 0 0 3px color-mix(in srgb,var(--err) 22%,transparent)}
 .err{color:var(--err);font-size:14.5px;font-weight:600;margin:10px 0 0}
@@ -402,7 +403,7 @@ function draw(){
     const eb=el("div","",{className:"eyebrow"});el("i","",{},eb);eb.append("4 أسئلة · أقل من دقيقة · بدون تسجيل");
     el("h1","دقيقة من وقتك.. وهترجعلك ساعات");
     me("hi","أنا أحمد، وعايز أعرف أسبوعك راح في إيه.");
-    el("p","4 أسئلة بسيطة (ممكن تختار أكتر من إجابة) تشوف بيها وقتك بيضيع فين، وتطلع بصورة لخريطتك وبرومبت AI جاهز على مقاسك. مش امتحان.");
+    el("p","4 أسئلة بسيطة تشوف بيها وقتك بيروح فين، وتطلع بصورة لخريطتك وبرومبت AI متفصّل عليك.\nتقدر تختار أكتر من إجابة.\nمش امتحان.");
     btn("يلا نبدأ",()=>go(0),m,"go");
     return;
   }
@@ -415,7 +416,7 @@ function draw(){
   if(q){
     const[k,title,opts,more,multi]=q;
     el("h1",title);
-    if(multi)el("p","ممكن تختار أكتر من إجابة — واضغط تاني لإلغاء الاختيار.",{className:"sub-hint"});
+    if(multi)el("p","تقدر تختار أكتر من إجابة.\nاضغط على الاختيار تاني لو عايز تشيله.",{className:"sub-hint"});
     const c=el("div","",{className:"chips"});
     let next;
     for(const o of opts){
@@ -495,7 +496,7 @@ function last(){
   el("img","",{src,className:"map",alt:`أكل الوقت: ${fmt(S.a.time)}. التجربة: ${fmt(S.a.tried)}. الوقت هيروح لـ: ${fmt(S.a.gain)}`});
   const dr=el("div","",{className:"dl-row"});
   el("a","تحميل الصورة",{href:src,download:"khareetat-waqtak.png",className:"dl"},dr);
-  el("small","أو ضغطة مطولة لحفظها على الموبايل.",{},dr);
+  el("small","أو ضغطة مطولة لحفظها على موبايلك.",{},dr);
   el("p","حابب تعدّل إجابة قبل الإرسال؟ اضغط عليها:",{className:"hint"});
   const eb=el("div","",{className:"edit-bar"});
   Q.forEach(([k],idx)=>{btn("✎ "+Q_LABEL[k],()=>go(idx),eb,"edit-pill")});
@@ -508,18 +509,18 @@ function last(){
     if(ks.length>1)el("span",TIME[k][0],{className:"exp-tag"},card);
     card.append(TIME[k][1]);
   });
-  el("p","ابعت إجاباتك عشان تفتح برومبت AI المتفصّل على مقاسك وروشتة الأسبوع:",{className:"hint"});
-  el("input","",{value:S.c,maxLength:120,placeholder:"إيميلك لو تحب توصلك الخريطة أو متابعة (اختياري)",ariaLabel:"إيميلك أو وسيلة تواصل اختيارية",oninput:e=>S.c=e.target.value});
+  el("p","ابعت إجاباتك عشان يظهرلك برومبت AI المتفصّل عليك وخطوتك الجاية:",{className:"hint"});
+  el("input","",{value:S.c,maxLength:120,placeholder:"إيميلك لو تحب توصلك الخريطة أو متابعة (اختياري)",ariaLabel:"إيميلك للتواصل الاختياري",oninput:e=>S.c=e.target.value});
   const hp=el("input","",{className:"hp",tabIndex:-1,autocomplete:"off",ariaHidden:"true"});
   const l=el("label","",{className:"ck"});
   const err=el("p","",{className:"err",role:"alert"});
   const ck=el("input","",{type:"checkbox",checked:S.ok,onchange:e=>{S.ok=e.target.checked;if(S.ok){l.classList.remove("bad");err.textContent=""}}},l);
   const span=el("span","",{},l);
-  span.append("موافقة على حفظ الإجابات، والتواصل لو سيبت وسيلة تواصل. تقدر تطلب مسح بياناتك في أي وقت.");
+  span.append("أوافق على حفظ إجاباتي، والتواصل لو سيبت إيميلي.\nوتقدر تطلب مسح بياناتك في أي وقت.");
   const n=el("nav");
   btn("رجوع",()=>go(3),n);
-  const send=btn("إرسال واستلام الباقة",async()=>{
-    if(!S.ok){l.classList.add("bad");err.textContent="محتاجين علامة الموافقة الأول.";ck.focus();return}
+  const send=btn("إرسال وظهور برومبتك",async()=>{
+    if(!S.ok){l.classList.add("bad");err.textContent="علّم على خانة الموافقة الأول.\nوبعدها اضغط إرسال.";ck.focus();return}
     if(!API){err.textContent="دي نسخة تجربة: الإرسال لسه متفعلش.";return}
     send.disabled=true;send.textContent="جاري الإرسال...";err.textContent="";
     const payload={
@@ -537,16 +538,16 @@ function last(){
       if(!r.ok)throw 0;
       go(5);
     }catch(e){
-      send.disabled=false;send.textContent="إرسال واستلام الباقة";
-      err.textContent="الإرسال ماتمش. ممكن نحاول تاني.";
+      send.disabled=false;send.textContent="إرسال وظهور برومبتك";
+      err.textContent="الإرسال ما تمش المرة دي.\nجرّب تبعت تاني بعد لحظة.";
     }
   },n,"go");
 }
 function thanks(){
   const badge=el("div","✓ وصلت إجاباتك بأمان",{className:"saved-pill"});
-  el("h1","باقة بدايتك جاهزة");
+  el("h1","بدايتك جاهزة دلوقتي");
   const isMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((S.c||"").trim());
-  el("p",isMail?"شكرًا على وقتك — سجّلنا إجاباتك، وهنستخدم إيميلك فقط لو احتجنا نوصلك متابعة مفيدة.":"شكرًا على وقتك — سجّلنا إجاباتك، ودي باقتك الجاهزة للتنفيذ فورًا في 30 ثانية.");
+  el("p",isMail?"شكرًا على وقتك.\nإجاباتك اتسجلت، ومش هنستخدم إيميلك غير لمتابعة مفيدة تخصك.":"شكرًا على وقتك.\nإجاباتك اتسجلت، ودي أداتك الجاهزة تبدأ بيها دلوقتي في 30 ثانية.");
   const prompt=buildPrompt();
   const kt=el("div","",{className:"kit-title"});
   el("h2","برومبت AI على مقاسك",{},kt);
@@ -557,7 +558,7 @@ function thanks(){
   const cpBtn=btn("نسخ البرومبت",async()=>{
     await copyText(prompt);
     cpBtn.textContent="اتنسخ ✓";cpBtn.classList.add("ok");
-    toast.textContent="البرومبت اتنسخ — الصقه في ChatGPT أو Gemini وابدأ.";
+    toast.textContent="البرومبت اتنسخ.\nالصقه في ChatGPT أو Gemini وابدأ على طول.";
     setTimeout(()=>{cpBtn.textContent="نسخ البرومبت";cpBtn.classList.remove("ok")},2400);
   },ag,"btn-soft full");
   el("a","جرّبه على ChatGPT",{
@@ -568,14 +569,14 @@ function thanks(){
   el("a","افتح Gemini (منسوخ)",{
     className:"btn-soft",target:"_blank",rel:"noopener",
     href:"https://gemini.google.com/app",
-    onclick:()=>{copyText(prompt);toast.textContent="اتنسخ البرومبت — أول ما Gemini يفتح اضغط Paste."}
+    onclick:()=>{copyText(prompt);toast.textContent="البرومبت اتنسخ.\nأول ما Gemini يفتح، اعمل Paste وابدأ."}
   },ag);
   const k0=keys()[0];
   const [stepNow,win]=PLAN[k0]||PLAN.other;
-  el("h2","روشتة الأسبوع");
+  el("h2","خطوتك الجاية الأسبوع ده");
   const pc=el("div","",{className:"plan-card"});
   const r1=el("p","",{className:"plan-row"},pc);el("b","أول خطوة النهاردة (5 دقايق): ",{},r1);r1.append(stepNow);
-  const r2=el("p","",{className:"plan-row"},pc);el("b","إزاي تعرف إنك كسبت: ",{},r2);r2.append(win);
+  const r2=el("p","",{className:"plan-row"},pc);el("b","علامة إنك وفّرت وقت: ",{},r2);r2.append(win);
   const mapSrc=picture();
   const dr=el("div","",{className:"act-grid"});
   el("a","تحميل خريطتي",{href:mapSrc,download:"khareetat-waqtak.png",className:"btn-soft"},dr);
@@ -596,7 +597,7 @@ function thanks(){
     }catch(e){if(e&&e.name==="AbortError")return;}
     await copyText(shareText+" "+shareUrl);
     shareBtn.textContent="اتنسخ الرابط ✓";shareBtn.classList.add("ok");
-    toast.textContent="اتنسخ رابط الاستبيان — تقدر تشاركه مع أي حد.";
+    toast.textContent="رابط الاستبيان اتنسخ.\nتقدر تشاركه مع أي حد يهمك.";
     setTimeout(()=>{shareBtn.textContent="شارك خريطتك";shareBtn.classList.remove("ok")},2400);
   },dr,"btn-soft");
   const sa=el("div","",{className:"sub-actions"});
