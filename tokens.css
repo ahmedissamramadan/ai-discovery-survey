@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Artelligence Unified Brand Design Tokens v3.0
+   Synced with: https://ahmedissamramadan.github.io/dna/tokens.css
+   Brand Promise: "اللي بياخد وقتك كل يوم، يشتغل لوحده."
+   Tagline: "فن · ذكاء · أثر"
+   Primary CTA Button Policy (Documented):
+     - Dark / Discovery Layer: Ivory pill (--ivory-text) with Ink text (--ink-bg)
+     - Light / Trust Layer: Electric Violet pill (--violet-core) with White text (#FFFFFF)
+   ========================================================================== */
+
+:root {
+  /* Core Brand Palette (Extracted from Artelligence CSS: #6C4EF8 + #F59E0B) */
+  --violet-core: #6C4EF8;
+  --violet-glow: rgba(108, 78, 248, 0.28);
+  --lavender-active: #B79CFF;
+  --lavender-soft: rgba(183, 156, 255, 0.16);
+  --ink-bg: #0A0814;
+  --ink-surface: #131022;
+  --ink-surface-2: #1C1831;
+  --ink-border: rgba(183, 156, 255, 0.18);
+  --ivory-text: #F8F7FC;
+  --mauve-muted: #A9A2BD;
+  --amber-glow: #F59E0B;
+  --peach-glow: #FDBA8C;
+
+  /* Light / Trust Layer Palette */
+  --trust-bg: #F7F5FF;
+  --trust-surface: #FFFFFF;
+  --trust-surface-2: #EFEAFF;
+  --trust-border: #DDD6FE;
+  --trust-text: #120E24;
+  --trust-muted: #5B5470;
+
+  /* Typography */
+  --font-ar: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-en: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Geometry & Radii */
+  --grid: 48px;
+  --stroke: 2.4px;
+  --angle: 56.9deg;
+  --circle-mm: 22mm;
+  --radius-panel: 30px;
+  --radius-card: 18px;
+  --radius-pill: 9999px;
+
+  /* Glass Surfaces */
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-rim: rgba(255, 255, 255, 0.22);
+  --glass-edge: rgba(183, 156, 255, 0.18);
+
+  /* Semantic Signals */
+  --signal-ok: #10B981;
+  --signal-warn: #F59E0B;
+  --signal-danger: #EF4444;
+}
+
+/* Layer 1: Discovery Layer (Dark, Immersive, Illustrated - e.g. Survey) */
+html[data-layer="discovery"] {
+  color-scheme: dark;
+  --bg: var(--ink-bg);
+  --surface: var(--ink-surface);
+  --surface-2: var(--ink-surface-2);
+  --border: var(--ink-border);
+  --text: var(--ivory-text);
+  --muted: var(--mauve-muted);
+  --accent: var(--lavender-active);
+  --accent-ink: var(--ink-bg);
+  --accent-soft: var(--lavender-soft);
+  --btn-primary-bg: var(--ivory-text);
+  --btn-primary-fg: var(--ink-bg);
+  --secondary-glow: var(--amber-glow);
+}
+
+/* Layer 2: Trust Layer (Light, Editorial, Photographic - e.g. Main Site) */
+html[data-layer="trust"] {
+  color-scheme: light;
+  --bg: var(--trust-bg);
+  --surface: var(--trust-surface);
+  --surface-2: var(--trust-surface-2);
+  --border: var(--trust-border);
+  --text: var(--trust-text);
+  --muted: var(--trust-muted);
+  --accent: var(--violet-core);
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(108, 78, 248, 0.10);
+  --btn-primary-bg: var(--violet-core);
+  --btn-primary-fg: #FFFFFF;
+  --secondary-glow: var(--peach-glow);
+}
