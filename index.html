@@ -430,8 +430,8 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
 }
 function me(k,t){const d=el("div","",{className:"me"});el("img","",{src:ME[k],alt:"أحمد عصام"},el("div","",{className:"f"},d));el("p",t,{},d)}
 const PLAN={
-  reply:["اجمع 5 رسائل متكررة من العملاء أو الزملاء، واطلب من الـ AI مسودة رد لكل واحدة.","حوّل المسودات دي لردود سريعة على موبايلك أو واتساب بيزنس.","قيس كام رسالة رديت عليها في أقل من دقيقة الأسبوع ده.","ترد على أول 5 رسائل في دقيقتين بدل ما تكتب من الصفر."],
-  content:["اختار فكرة واحدة شاغلاك، واطلب منها 3 صيغ مختلفة في 5 دقايق.","عدّل أقرب صيغة بأسلوبك وانشرها النهاردة.","كرّر نفس الطريقة على فكرة تانية بكرة، وقارن الوقت.","تنشر فكرة واحدة الأسبوع ده في نص الوقت المعتاد."],
+  reply:["اجمع 5 رسائل متكررة من العملاء أو الزملاء، واطلب من الـ AI مسودة رد لكل واحدة.","حوّل المسودات دي لردود سريعة على موبايلك أو واتساب بيزنس.","احسب كام رسالة رديت عليها في أقل من دقيقة الأسبوع ده.","ترد على أول 5 رسائل في دقيقتين بدل ما تكتب من الصفر."],
+  content:["اختار فكرة واحدة شاغلاك، واطلب من الـ AI 3 صيغ مختلفة في 5 دقايق.","عدّل أقرب صيغة بأسلوبك وانشرها النهاردة.","كرّر نفس الطريقة على فكرة تانية بكرة، وقارن الوقت.","تنشر فكرة واحدة الأسبوع ده في نص الوقت المعتاد."],
   reports:["خد شيت أو ملاحظات قديمة، واطلب تلخيصها في 3 نقاط قرار.","حوّل نفس الخطوات لوصف أعمدة ومعادلات تطلبها من الـ AI مرة واحدة.","طبّقها على تقرير الأسبوع الجاي من غير ما تبدأ من الصفر.","تخلّص تقريرك الأسبوعي أسرع بـ40% من غير تنسيق يدوي."],
   meet:["الصق نقاط آخر اجتماع، واطلب جدول مهام بمالك وموعد لكل نقطة.","ابعت رسالة متابعة قصيرة من الجدول ده في نفس اليوم.","كرّرها بعد الاجتماع الجاي، وقارن الوقت اللي وفّرته.","تطلع من كل اجتماع بـ3 مهام محددة بدل ما تعيد نفس النقاش."],
   study:["حط جزء واحد من المنهج أو البحث، واطلب شرح مبسّط + 5 أسئلة.","جاوب الأسئلة، وارجع للـ AI بالأجزاء اللي غلطت فيها بس.","لخّص الموضوع في 5 سطور بأسلوبك في آخر الجلسة.","تفهم الموضوع في جلسة واحدة مركّزة بدل 3 مرات على نفس الصفحة."],
@@ -442,7 +442,7 @@ const Q=[
 ["work","الشغل أو اليوم شكله إيه؟",["دراسة","وظيفة","شغل حر","بيزنس خاص","حاجة تانية"],null,true],
 ["tried","فيه تجربة مع AI في الحاجة دي؟",["لسه","أيوه ومانفعش","بيساعد شوية","بيساعد جدًا"],"إيه اللي حصل؟ (اختياري)",false],
 ["gain","ولو الوقت ده رجع، هيروح فين؟",["شغل أهم","زيادة الدخل","تعلم حاجة","راحة وأهل"],null,true]];
-const Q_LABEL={time:"اللي أكل الوقت",work:"شكل اليوم",tried:"التجربة مع AI",gain:"الوقت هيروح لـ"};
+const Q_LABEL={time:"اللي أكل الوقت",work:"شكل اليوم",tried:"التجربة مع AI",gain:"الوقت هيروح فين"};
 let S={a:{},i:-1,max:0,c:"",n:"",ok:false};const m=document.getElementById("m");
 const STORE="kwt_v1";
 function persist(){try{if(S.i>4){localStorage.removeItem(STORE);return}localStorage.setItem(STORE,JSON.stringify({a:S.a,i:S.i,max:S.max,c:S.c,n:S.n,ok:S.ok}))}catch(e){}}
@@ -479,23 +479,23 @@ function buildPrompt(){
     `وضعي الحالي: ${w}.\n`+
     `أكتر حاجة أكلت وقتي الأسبوع ده: ${t}`+(tn?` (${tn})`:"")+`.\n`+
     `خبرتي الحالية مع AI في الحاجة دي: ${tr}`+(trn?` (${trn})`:"")+`.\n`+
-    `لو رجّعت وقت، عايز يروح لـ: ${g}.\n\n`+
+    `ولو رجع وقت، عايزه يروح فين: ${g}.\n\n`+
     `المطلوب منك (بالعامية المصرية البسيطة وبشكل مباشر بدون كلام نظري):\n`+
     `1. ادّيني أسرع خطة عملية من 3 خطوات أطبّقها الأسبوع ده.\n`+
-    `2. اعملّي قالب أو مسودة جاهزة أقدر أستخدمها فورًا النهاردة.\n`+
+    `2. اعملي قالب أو مسودة جاهزة أقدر أستخدمها فورًا النهاردة.\n`+
     `3. اسألني سؤال واحد بس لو محتاج تفهم تفصيلة تخلّي النتيجة أدق.`;
   return p;
 }
 function drawDots(){
   const sm=el("div","",{className:"step-meta"});
-  el("span","خطوة "+(S.i+1)+" من 5",{},sm);
+  el("span",S.i<4?("سؤال "+(S.i+1)+" من 4"):"النتيجة",{},sm);
   const d=el("div","",{className:"dots",ariaLabel:"التنقل بين الخطوات"},sm);
   for(let n=0;n<5;n++){
     const canJump=n<=S.max||n===S.i;
     el("button","",{
       type:"button",
       className:n===S.i?"on":(n<S.i?"done":""),
-      ariaLabel:"الانتقال إلى خطوة "+(n+1)+(n===4?" (النتيجة)":""),
+      ariaLabel:"الانتقال إلى "+(n<4?("سؤال "+(n+1)):"النتيجة"),
       ariaCurrent:n===S.i?"step":"false",
       disabled:!canJump,
       onclick:()=>canJump&&go(n)
@@ -585,11 +585,11 @@ function picture(){
   x.direction="rtl";x.textAlign="right";
   x.strokeStyle="rgba(240,234,255,0.58)";x.lineWidth=4;
   x.beginPath();x.moveTo(952,275);x.lineTo(952,805);x.stroke();
-  [["اللي أكل الوقت",fmt(S.a.time),275,false],["التجربة مع AI",fmt(S.a.tried),540,true],["الوقت هيروح لـ",fmt(S.a.gain),805,false]].forEach(([a,b,y,ac])=>{
+  [["اللي أكل الوقت",fmt(S.a.time),275,false],["التجربة مع AI",fmt(S.a.tried),540,true],["الوقت هيروح فين",fmt(S.a.gain),805,false]].forEach(([a,b,y,ac])=>{
     x.fillStyle=ac?"#A78BFA":"#F6F3FC";
     x.beginPath();x.arc(952,y,ac?22:16,0,Math.PI*2);x.fill();
     if(ac){x.strokeStyle="rgba(167,139,250,0.34)";x.lineWidth=14;x.stroke();}
-    x.fillStyle="#A59DB8";x.font='400 32px Alexandria, Tahoma, sans-serif';x.fillText(a,892,y-22);
+    x.fillStyle="#D3CCE4";x.font='500 32px Alexandria, Tahoma, sans-serif';x.fillText(a,892,y-22);
     const fs=b.length>28?38:(b.length>18?44:54);
     x.fillStyle="#F6F3FC";x.font=`800 ${fs}px Alexandria, Tahoma, sans-serif`;
     const lines=wrapText(x,b,790,2);
@@ -597,13 +597,13 @@ function picture(){
   });
   x.fillStyle="#F6F3FC";x.font='800 46px Alexandria, Tahoma, sans-serif';x.fillText("خريطة وقتي",960,126);
   x.direction="ltr";x.textAlign="left";
-  x.fillStyle="rgba(246,243,252,0.72)";x.font='700 28px Alexandria, sans-serif';x.fillText("ARTELLIGENCE",84,1004);
+  x.fillStyle="rgba(246,243,252,0.9)";x.font='700 28px Alexandria, sans-serif';x.fillText("ARTELLIGENCE",84,1004);
   return c.toDataURL("image/png");
 }
 function last(){
   el("h1","خريطتك جاهزة");
   const src=picture();
-  el("img","",{src,className:"map",alt:`أكل الوقت: ${fmt(S.a.time)}. التجربة: ${fmt(S.a.tried)}. الوقت هيروح لـ: ${fmt(S.a.gain)}`});
+  el("img","",{src,className:"map",alt:`أكل الوقت: ${fmt(S.a.time)}. التجربة: ${fmt(S.a.tried)}. الوقت هيروح فين: ${fmt(S.a.gain)}`});
   const dr=el("div","",{className:"dl-row"});
   el("a","تحميل الصورة",{href:src,download:"khareetat-waqtak.png",className:"dl"},dr);
   el("small","أو ضغطة مطولة لحفظها على موبايلك.",{},dr);
@@ -666,7 +666,7 @@ function thanks(){
   el("p",isMail?"إجاباتك اتسجلت، ومش هنستخدم إيميلك غير لمتابعة مفيدة تخصك.":"إجاباتك اتسجلت. تحت خطة 3 خطوات وبرومبت جاهز تبدأ بيهم حالاً.");
   const k0=keys()[0];
   const P=PLAN[k0]||PLAN.other;
-  el("h2","خطتك الأسبوع ده");
+  el("h2","خطتك للأسبوع ده");
   const pc=el("div","",{className:"plan-card"});
   [0,1,2].forEach(i=>{const r=el("p","",{className:"plan-row"},pc);el("b","خطوة "+(i+1)+": ",{},r);r.append(P[i])});
   const rw=el("p","",{className:"plan-row"},pc);el("b","علامة إنك وفّرت وقت: ",{},rw);rw.append(P[3]);
@@ -716,7 +716,7 @@ function thanks(){
     toast.textContent="رابط الاستبيان اتنسخ.\nتقدر تشاركه مع أي حد يهمك.";
     setTimeout(()=>{shareBtn.textContent="شارك خريطتك";shareBtn.classList.remove("ok")},2400);
   },dr,"btn-soft");
-  const waHref="https://wa.me/201501656010?text="+encodeURIComponent(`أهلاً أحمد، عملت اختبار «خريطة وقتك». أكتر حاجة أكلت وقتي: ${S.a.time||"-"}. (utm_source=khareta&utm_medium=result&utm_campaign=time_map)`);
+  const waHref="https://wa.me/201501656010?text="+encodeURIComponent(`أهلاً أحمد، عملت اختبار «خريطة وقتك». أكتر حاجة أكلت وقتي: ${fmt(S.a.time)||"-"}. (utm_source=khareta&utm_medium=result&utm_campaign=time_map)`);
   el("a","ناقش على واتساب",{href:waHref,target:"_blank",rel:"noopener",className:"btn-soft"},dr);
   const SERVICE_LINKS={
     reply:["رد آلي واتساب","https://ahmedissamramadan.github.io/services/whatsapp-auto-reply/","شوف إزاي الرد على الرسايل يشتغل لوحده"],
@@ -729,7 +729,7 @@ function thanks(){
   const sv=SERVICE_LINKS[k0]||SERVICE_LINKS.other;
   const br=el("div","",{className:"art-bridge"});
   el("h3","الحاجة دي ممكن تشتغل لوحدها بالكامل",{},br);
-  el("p",`بدل ما تعمل خطوة «${S.a.time||""}» بإيدك كل يوم، شوف صفحة «${sv[0]}» أو ابعتلي نتيجتك على واتساب.`,{},br);
+  el("p",`بدل ما تعمل خطوة «${fmt(S.a.time)}» بإيدك كل يوم، شوف صفحة «${sv[0]}» أو ابعتلي نتيجتك على واتساب.`,{},br);
   el("a",sv[2]+" ↗",{href:sv[1],target:"_blank",rel:"noopener",className:"btn-soft full"},br);
   el("a","استكشف أنظمة Artelligence ↗",{href:"https://ahmedissamramadan.github.io/",target:"_blank",rel:"noopener",className:"btn-soft full",style:"margin-top:8px"},br);
   const sa=el("div","",{className:"sub-actions"});
