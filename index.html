@@ -443,13 +443,20 @@ const Q=[
 ["gain","ولو الوقت ده رجع، هيروح فين؟",["شغل أهم","زيادة الدخل","تعلم حاجة","راحة وأهل"],null,true]];
 const Q_LABEL={time:"اللي أكل الوقت",work:"شكل اليوم",tried:"التجربة مع AI",gain:"الوقت هيروح لـ"};
 let S={a:{},i:-1,max:0,c:"",ok:false};const m=document.getElementById("m");
+const STORE="kwt_v1";
+function persist(){try{localStorage.setItem(STORE,JSON.stringify({a:S.a,i:S.i,max:S.max,c:S.c,ok:S.ok}))}catch(e){}}
+function restore(){try{const r=JSON.parse(localStorage.getItem(STORE)||"null");if(!r||typeof r!=="object")return;S.a=(r.a&&typeof r.a==="object")?r.a:{};S.c=typeof r.c==="string"?r.c:"";S.ok=false;S.max=Number.isInteger(r.max)?Math.min(r.max,4):0;S.i=Number.isInteger(r.i)?Math.max(-1,Math.min(r.i,4)):-1}catch(e){}}
+function clearStore(){try{localStorage.removeItem(STORE)}catch(e){}}
+const isEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const isPhone=v=>{const d=v.replace(/[^\d]/g,"");return /^[+()\d\s-]+$/.test(v)&&d.length>=8&&d.length<=15};
+const isContact=v=>isEmail(v)||isPhone(v);
 function el(t,x,p={},to=m){const e=Object.assign(document.createElement(t),p);if(x)e.textContent=x;to.append(e);return e}
 const btn=(t,f,to,c="")=>el("button",t,{type:"button",onclick:f,className:c},to);
 const arr=v=>Array.isArray(v)?v:(v?[v]:[]);
 const fmt=v=>arr(v).join("، ");
 const keys=()=>{const sel=arr(S.a.time);const ks=sel.map(t=>Object.keys(TIME).find(k=>TIME[k][0]===t)).filter(Boolean);return ks.length?ks:["other"]};
 const hasAns=k=>arr(S.a[k]).length>0;
-const go=i=>{S.i=i;if(i>S.max&&i<=4)S.max=i;draw();window.scrollTo({top:0,behavior:"smooth"});const h=m.querySelector("h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
+const go=i=>{S.i=i;if(i>S.max&&i<=4)S.max=i;persist();draw();window.scrollTo({top:0,behavior:"smooth"});const h=m.querySelector("h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
 function copyText(txt){
   if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(txt).catch(()=>fallbackCopy(txt));
   return Promise.resolve(fallbackCopy(txt));
@@ -528,11 +535,12 @@ function draw(){
           S.a[k]=o;
           [...c.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
         }
+        persist();
         next.disabled=!hasAns(k);
       },c);
       b.setAttribute("aria-pressed",String(isSel));
     }
-    if(more)el("textarea","",{value:S.a[k+"_note"]||"",placeholder:more,ariaLabel:more,maxLength:800,oninput:e=>S.a[k+"_note"]=e.target.value});
+    if(more)el("textarea","",{value:S.a[k+"_note"]||"",placeholder:more,ariaLabel:more,maxLength:800,oninput:e=>{S.a[k+"_note"]=e.target.value;persist()}});
     const n=el("nav");
     btn("رجوع",()=>go(S.i-1),n);
     next=btn(S.i===3?"شوف خريطتك":"التالي",()=>go(S.i+1),n,"go");
@@ -606,16 +614,18 @@ function last(){
     card.append(TIME[k][1]);
   });
   el("p","ابعت إجاباتك عشان يظهرلك برومبت AI المتفصّل عليك وخطوتك الجاية:",{className:"hint"});
-  el("input","",{value:S.c,maxLength:120,placeholder:"إيميلك لو تحب توصلك الخريطة أو متابعة (اختياري)",ariaLabel:"إيميلك للتواصل الاختياري",oninput:e=>S.c=e.target.value});
+  const ct=el("input","",{value:S.c,maxLength:120,placeholder:"إيميلك أو رقمك لو تحب توصلك الخريطة (اختياري)",ariaLabel:"إيميلك أو رقمك للتواصل الاختياري",oninput:e=>{S.c=e.target.value;err.textContent="";persist()}});
   const hp=el("input","",{className:"hp",tabIndex:-1,autocomplete:"off",ariaHidden:"true"});
   const l=el("label","",{className:"ck"});
   const err=el("p","",{className:"err",role:"alert"});
-  const ck=el("input","",{type:"checkbox",checked:S.ok,onchange:e=>{S.ok=e.target.checked;if(S.ok){l.classList.remove("bad");err.textContent=""}}},l);
+  const ck=el("input","",{type:"checkbox",checked:S.ok,onchange:e=>{S.ok=e.target.checked;if(S.ok){l.classList.remove("bad");err.textContent=""}persist()}},l);
   const span=el("span","",{},l);
   span.append("أوافق على حفظ إجاباتي، والتواصل لو سيبت إيميلي.\nوتقدر تطلب مسح بياناتك في أي وقت.");
   const n=el("nav");
   btn("رجوع",()=>go(3),n);
   const send=btn("إرسال وظهور برومبتك",async()=>{
+    const cv=(S.c||"").trim();
+    if(cv&&!isContact(cv)){err.textContent="لو حطيت إيميل أو رقم، اتأكد إنه مكتوب صح.\nأو سيب الخانة فاضية.";ct.focus();return}
     if(!S.ok){l.classList.add("bad");err.textContent="علّم على خانة الموافقة الأول.\nوبعدها اضغط إرسال.";ck.focus();return}
     if(!API){err.textContent="دي نسخة تجربة: الإرسال لسه متفعلش.";return}
     send.disabled=true;send.textContent="جاري الإرسال...";err.textContent="";
@@ -632,7 +642,7 @@ function last(){
     try{
       const r=await(await fetch(API,{method:"POST",body:JSON.stringify(payload)})).json();
       if(!r.ok)throw 0;
-      go(5);
+      clearStore();go(5);
     }catch(e){
       send.disabled=false;send.textContent="إرسال وظهور برومبتك";
       err.textContent="الإرسال ما تمش المرة دي.\nجرّب تبعت تاني بعد لحظة.";
@@ -714,7 +724,7 @@ function thanks(){
   const sa=el("div","",{className:"sub-actions"});
   el("a","استكشف أنظمة Artelligence ↗",{href:"https://ahmedissamramadan.github.io/",target:"_blank",rel:"noopener",className:"btn-soft full"},dr);
   btn("رجوع لتعديل إجاباتي",()=>go(4),sa);
-  btn("تجربة جديدة",()=>{S={a:{},i:-1,max:0,c:"",ok:false};go(-1)},sa);
+  btn("تجربة جديدة",()=>{clearStore();S={a:{},i:-1,max:0,c:"",ok:false};go(-1)},sa);
 }
-draw();
+restore();draw();
 </script></body></html>
