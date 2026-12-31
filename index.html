@@ -250,7 +250,8 @@ a.go{display:block;text-align:center;text-decoration:none;padding:14px 20px;marg
   box-shadow:inset 0 1px 0 var(--rim)
 }
 .edit-pill:hover{border-color:color-mix(in srgb,var(--ac) 55%,var(--edge))}
-.kit-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:24px 0 8px}
+.kit-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
+.kit-title h2{margin:0;flex:1 1 auto;min-width:0}
 .kit-title h2{margin:0}
 .kit-badge{
   font-size:12px;font-weight:700;color:var(--ac);
@@ -429,12 +430,12 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
 }
 function me(k,t){const d=el("div","",{className:"me"});el("img","",{src:ME[k],alt:"أحمد عصام"},el("div","",{className:"f"},d));el("p",t,{},d)}
 const PLAN={
-  reply:["اجمع أكتر 5 أسئلة اتكررت من العملاء أو الزملاء، وحوّلهم لمسودات ردود جاهزة بالبرومبت تحت.","ترد على أول 5 رسائل متكررة في أقل من دقيقتين بدل ما تكتب من الصفر."],
-  content:["اختر موضوع واحد شاغلك، وطلّع منه 3 صيغ مختلفة في 5 دقايق وعدّل واحدة بأسلوبك.","تنشر فكرة واحدة الأسبوع ده في نص الوقت المعتاد."],
-  reports:["هات شيت أو ملاحظات أسبوعية قديمة، وخلي الـ AI يلخصها في 3 نقاط قرار واضحة.","تخلّص تقريرك الأسبوعي أسرع بنسبة 40% من غير ما تغرق في التنسيق."],
-  meetings:["الصق نقاط آخر اجتماع، واطلب جدول خطوات بمالك واضح وموعد تنفيذ لكل نقطة.","تطلع من كل اجتماع بـ 3 مهام محددة بدل ما تعيد نفس النقاش."],
-  study:["حط جزء واحد من المنهج أو البحث، واطلب شرح مبسّط + 5 أسئلة تختبر فهمك فورًا.","تفهم الموضوع في جلسة واحدة مركّزة بدل ما تقرأ نفس الصفحة 3 مرات."],
-  other:["اكتب خطوات المهمة اللي بتاخد وقتك في 4 سطور، وخلي الـ AI يقترح عليك تختصر أنهي خطوة.","تجرّب اختصار خطوة واحدة متكررة وتحسب وفّرت كام دقيقة."]
+  reply:["اجمع 5 رسائل متكررة من العملاء أو الزملاء، واطلب من الـ AI مسودة رد لكل واحدة.","حوّل المسودات دي لردود سريعة على موبايلك أو واتساب بيزنس.","قيس كام رسالة رديت عليها في أقل من دقيقة الأسبوع ده.","ترد على أول 5 رسائل في دقيقتين بدل ما تكتب من الصفر."],
+  content:["اختار فكرة واحدة شاغلاك، واطلب منها 3 صيغ مختلفة في 5 دقايق.","عدّل أقرب صيغة بأسلوبك وانشرها النهاردة.","كرّر نفس الطريقة على فكرة تانية بكرة، وقارن الوقت.","تنشر فكرة واحدة الأسبوع ده في نص الوقت المعتاد."],
+  reports:["خد شيت أو ملاحظات قديمة، واطلب تلخيصها في 3 نقاط قرار.","حوّل نفس الخطوات لوصف أعمدة ومعادلات تطلبها من الـ AI مرة واحدة.","طبّقها على تقرير الأسبوع الجاي من غير ما تبدأ من الصفر.","تخلّص تقريرك الأسبوعي أسرع بـ40% من غير تنسيق يدوي."],
+  meet:["الصق نقاط آخر اجتماع، واطلب جدول مهام بمالك وموعد لكل نقطة.","ابعت رسالة متابعة قصيرة من الجدول ده في نفس اليوم.","كرّرها بعد الاجتماع الجاي، وقارن الوقت اللي وفّرته.","تطلع من كل اجتماع بـ3 مهام محددة بدل ما تعيد نفس النقاش."],
+  study:["حط جزء واحد من المنهج أو البحث، واطلب شرح مبسّط + 5 أسئلة.","جاوب الأسئلة، وارجع للـ AI بالأجزاء اللي غلطت فيها بس.","لخّص الموضوع في 5 سطور بأسلوبك في آخر الجلسة.","تفهم الموضوع في جلسة واحدة مركّزة بدل 3 مرات على نفس الصفحة."],
+  other:["اكتب خطوات المهمة اللي بتاخد وقتك في 4 سطور، واطلب اقتراح لاختصار خطوة واحدة.","جرّب الخطوة المختصرة النهاردة على جزء صغير بس.","لو نجحت، طبّقها على المهمة كلها الأسبوع ده.","تخلص نفس المهمة في نص الوقت اللي بتاخده دلوقتي."]
 };
 const Q=[
 ["time","إيه أكتر حاجة أكلت الوقت الأسبوع ده؟",Object.values(TIME).map(x=>x[0]),"تفاصيل أكتر (اختياري)",true],
@@ -508,7 +509,7 @@ function draw(){
     const eb=el("div","",{className:"eyebrow"});el("i","",{},eb);eb.append("4 أسئلة · أقل من دقيقة · بدون تسجيل");
     el("h1","دقيقة من وقتك.. وهترجعلك ساعات");
     me("hi","أنا أحمد، وعايز أعرف أسبوعك راح في إيه.");
-    el("p","4 أسئلة بسيطة تشوف بيها وقتك بيروح فين، وتطلع بصورة لخريطتك وبرومبت AI متفصّل عليك.\nتقدر تختار أكتر من إجابة.\nمش امتحان.");
+    el("p","4 أسئلة في أقل من دقيقة، وتطلع بخريطة وقتك كصورة + برومبت AI جاهز تنسخه + خطة 3 خطوات.\nمش امتحان.");
     btn("يلا نبدأ",()=>go(0),m,"go");
     return;
   }
@@ -536,6 +537,9 @@ function draw(){
         }else{
           S.a[k]=o;
           [...c.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+          persist();
+          const qi=S.i;
+          setTimeout(()=>{if(S.i===qi)go(qi+1)},420);
         }
         persist();
         next.disabled=!hasAns(k);
@@ -603,6 +607,7 @@ function last(){
   const dr=el("div","",{className:"dl-row"});
   el("a","تحميل الصورة",{href:src,download:"khareetat-waqtak.png",className:"dl"},dr);
   el("small","أو ضغطة مطولة لحفظها على موبايلك.",{},dr);
+  btn("كمّل عشان تاخد البرومبت ↓",()=>{const g=document.getElementById("goform");if(g)g.scrollIntoView({behavior:"smooth",block:"center"})},m,"go");
   el("p","حابب تعدّل إجابة قبل الإرسال؟ اضغط عليها:",{className:"hint"});
   const eb=el("div","",{className:"edit-bar"});
   Q.forEach(([k],idx)=>{btn("✎ "+Q_LABEL[k],()=>go(idx),eb,"edit-pill")});
@@ -615,7 +620,7 @@ function last(){
     if(ks.length>1)el("span",TIME[k][0],{className:"exp-tag"},card);
     card.append(TIME[k][1]);
   });
-  el("p","ابعت إجاباتك عشان يظهرلك برومبت AI المتفصّل عليك وخطوتك الجاية:",{className:"hint"});
+  el("p","ابعت إجاباتك عشان يظهرلك برومبت AI المتفصّل عليك وخطتك الجاية:",{className:"hint",id:"goform"});
   const nm=el("input","",{value:S.n||"",maxLength:60,placeholder:"اسمك (مطلوب)",ariaLabel:"اسمك",oninput:e=>{S.n=e.target.value;err.textContent="";persist()}});
   const ct=el("input","",{value:S.c,maxLength:120,placeholder:"إيميلك أو رقمك (اختياري)",ariaLabel:"إيميلك أو رقمك للتواصل الاختياري",oninput:e=>{S.c=e.target.value;err.textContent="";persist()}});
   const hp=el("input","",{className:"hp",tabIndex:-1,autocomplete:"off",ariaHidden:"true"});
@@ -658,10 +663,16 @@ function thanks(){
   const badge=el("div","✓ وصلت إجاباتك بأمان",{className:"saved-pill"});
   el("h1","بدايتك جاهزة دلوقتي");
   const isMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((S.c||"").trim());
-  el("p",isMail?"شكرًا على وقتك.\nإجاباتك اتسجلت، ومش هنستخدم إيميلك غير لمتابعة مفيدة تخصك.":"شكرًا على وقتك.\nإجاباتك اتسجلت، ودي أداتك الجاهزة تبدأ بيها دلوقتي في 30 ثانية.");
+  el("p",isMail?"إجاباتك اتسجلت، ومش هنستخدم إيميلك غير لمتابعة مفيدة تخصك.":"إجاباتك اتسجلت. تحت خطة 3 خطوات وبرومبت جاهز تبدأ بيهم حالاً.");
+  const k0=keys()[0];
+  const P=PLAN[k0]||PLAN.other;
+  el("h2","خطتك الأسبوع ده");
+  const pc=el("div","",{className:"plan-card"});
+  [0,1,2].forEach(i=>{const r=el("p","",{className:"plan-row"},pc);el("b","خطوة "+(i+1)+": ",{},r);r.append(P[i])});
+  const rw=el("p","",{className:"plan-row"},pc);el("b","علامة إنك وفّرت وقت: ",{},rw);rw.append(P[3]);
   const prompt=buildPrompt();
   const kt=el("div","",{className:"kit-title"});
-  el("h2","برومبت AI على مقاسك",{},kt);
+  el("h2","برومبتك الجاهز",{},kt);
   el("span","جاهز للّصق",{className:"kit-badge"},kt);
   el("div",prompt,{className:"prompt-box",ariaLabel:"برومبت AI مخصص لك"});
   const toast=el("p","",{className:"toast-msg",role:"status"});
@@ -682,28 +693,7 @@ function thanks(){
     href:"https://gemini.google.com/app",
     onclick:()=>{copyText(prompt);toast.textContent="البرومبت اتنسخ.\nأول ما Gemini يفتح، اعمل Paste وابدأ."}
   },ag);
-  const k0=keys()[0];
-  const [stepNow,win]=PLAN[k0]||PLAN.other;
-  el("h2","خطوتك الجاية الأسبوع ده");
-  const pc=el("div","",{className:"plan-card"});
-  const r1=el("p","",{className:"plan-row"},pc);el("b","أول خطوة النهاردة (5 دقايق): ",{},r1);r1.append(stepNow);
-  const r2=el("p","",{className:"plan-row"},pc);el("b","علامة إنك وفّرت وقت: ",{},r2);r2.append(win);
   const mapSrc=picture();
-  const SERVICE_LINKS={
-    reply:["رد آلي واتساب","https://ahmedissamramadan.github.io/services/whatsapp-auto-reply/","شوف إزاي الرد على الرسايل يشتغل لوحده"],
-    reports:["أتمتة التقارير وGoogle Sheets","https://ahmedissamramadan.github.io/services/reports-google-sheets/","شوف إزاي التقارير والشيتات تشتغل لوحدها"],
-    meet:["متابعة العملاء CRM","https://ahmedissamramadan.github.io/services/crm-follow-up/","شوف إزاي المتابعة والـ CRM يشتغلوا لوحدهم"],
-    content:["أتمتة المحتوى والسوشيال","https://ahmedissamramadan.github.io/services/content-social-automation/","شوف إزاي المحتوى والسوشيال يشتغلوا لوحدهم"],
-    study:["فيديوهات عملية وشروحات","https://ahmedissamramadan.github.io/videos/","تصفح الفيديوهات العملية"],
-    other:["حلول الأتمتة","https://ahmedissamramadan.github.io/solutions/","استكشف إزاي نحول المهمة دي لنظام تلقائي"]
-  };
-  const sv=SERVICE_LINKS[k0]||SERVICE_LINKS.other;
-  const br=el("div","",{className:"art-bridge"});
-  el("h3","الحاجة دي ممكن تشتغل لوحدها بالكامل",{},br);
-  el("p",`بدل ما تعمل خطوة «${S.a.time||""}» بإيدك كل يوم، شوف صفحة «${sv[0]}» أو ابعتلي نتيجتك على واتساب.`,{},br);
-  el("a",sv[2]+" ↗",{href:sv[1],target:"_blank",rel:"noopener",className:"btn-soft full"},br);
-  const waHref="https://wa.me/201501656010?text="+encodeURIComponent(`أهلاً أحمد، عملت اختبار «خريطة وقتك». أكتر حاجة أكلت وقتي: ${S.a.time||"-"}. (utm_source=khareta&utm_medium=result&utm_campaign=time_map)`);
-  el("a","ناقش خريطتك على واتساب ↗",{href:waHref,target:"_blank",rel:"noopener",className:"btn-soft full",style:"margin-top:8px"},br);
   const dr=el("div","",{className:"act-grid"});
   el("a","تحميل خريطتي",{href:mapSrc,download:"khareetat-waqtak.png",className:"btn-soft"},dr);
   const shareBtn=btn("شارك خريطتك",async()=>{
@@ -726,8 +716,23 @@ function thanks(){
     toast.textContent="رابط الاستبيان اتنسخ.\nتقدر تشاركه مع أي حد يهمك.";
     setTimeout(()=>{shareBtn.textContent="شارك خريطتك";shareBtn.classList.remove("ok")},2400);
   },dr,"btn-soft");
+  const waHref="https://wa.me/201501656010?text="+encodeURIComponent(`أهلاً أحمد، عملت اختبار «خريطة وقتك». أكتر حاجة أكلت وقتي: ${S.a.time||"-"}. (utm_source=khareta&utm_medium=result&utm_campaign=time_map)`);
+  el("a","ناقش على واتساب",{href:waHref,target:"_blank",rel:"noopener",className:"btn-soft"},dr);
+  const SERVICE_LINKS={
+    reply:["رد آلي واتساب","https://ahmedissamramadan.github.io/services/whatsapp-auto-reply/","شوف إزاي الرد على الرسايل يشتغل لوحده"],
+    reports:["أتمتة التقارير وGoogle Sheets","https://ahmedissamramadan.github.io/services/reports-google-sheets/","شوف إزاي التقارير والشيتات تشتغل لوحدها"],
+    meet:["متابعة العملاء CRM","https://ahmedissamramadan.github.io/services/crm-follow-up/","شوف إزاي المتابعة والـ CRM يشتغلوا لوحدهم"],
+    content:["أتمتة المحتوى والسوشيال","https://ahmedissamramadan.github.io/services/content-social-automation/","شوف إزاي المحتوى والسوشيال يشتغلوا لوحدهم"],
+    study:["فيديوهات عملية وشروحات","https://ahmedissamramadan.github.io/videos/","تصفح الفيديوهات العملية"],
+    other:["حلول الأتمتة","https://ahmedissamramadan.github.io/solutions/","استكشف إزاي نحول المهمة دي لنظام تلقائي"]
+  };
+  const sv=SERVICE_LINKS[k0]||SERVICE_LINKS.other;
+  const br=el("div","",{className:"art-bridge"});
+  el("h3","الحاجة دي ممكن تشتغل لوحدها بالكامل",{},br);
+  el("p",`بدل ما تعمل خطوة «${S.a.time||""}» بإيدك كل يوم، شوف صفحة «${sv[0]}» أو ابعتلي نتيجتك على واتساب.`,{},br);
+  el("a",sv[2]+" ↗",{href:sv[1],target:"_blank",rel:"noopener",className:"btn-soft full"},br);
+  el("a","استكشف أنظمة Artelligence ↗",{href:"https://ahmedissamramadan.github.io/",target:"_blank",rel:"noopener",className:"btn-soft full",style:"margin-top:8px"},br);
   const sa=el("div","",{className:"sub-actions"});
-  el("a","استكشف أنظمة Artelligence ↗",{href:"https://ahmedissamramadan.github.io/",target:"_blank",rel:"noopener",className:"btn-soft full"},dr);
   btn("رجوع لتعديل إجاباتي",()=>go(4),sa);
   btn("تجربة جديدة",()=>{clearStore();S={a:{},i:-1,max:0,c:"",n:"",ok:false};go(-1)},sa);
 }
