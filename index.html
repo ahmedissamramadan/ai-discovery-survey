@@ -442,14 +442,16 @@ const Q=[
 ["tried","فيه تجربة مع AI في الحاجة دي؟",["لسه","أيوه ومانفعش","بيساعد شوية","بيساعد جدًا"],"إيه اللي حصل؟ (اختياري)",false],
 ["gain","ولو الوقت ده رجع، هيروح فين؟",["شغل أهم","زيادة الدخل","تعلم حاجة","راحة وأهل"],null,true]];
 const Q_LABEL={time:"اللي أكل الوقت",work:"شكل اليوم",tried:"التجربة مع AI",gain:"الوقت هيروح لـ"};
-let S={a:{},i:-1,max:0,c:"",ok:false};const m=document.getElementById("m");
+let S={a:{},i:-1,max:0,c:"",n:"",ok:false};const m=document.getElementById("m");
 const STORE="kwt_v1";
-function persist(){try{if(S.i>4){localStorage.removeItem(STORE);return}localStorage.setItem(STORE,JSON.stringify({a:S.a,i:S.i,max:S.max,c:S.c,ok:S.ok}))}catch(e){}}
-function restore(){try{const r=JSON.parse(localStorage.getItem(STORE)||"null");if(!r||typeof r!=="object")return;S.a=(r.a&&typeof r.a==="object")?r.a:{};S.c=typeof r.c==="string"?r.c:"";S.ok=false;S.max=Number.isInteger(r.max)?Math.min(r.max,4):0;S.i=Number.isInteger(r.i)?Math.max(-1,Math.min(r.i,4)):-1}catch(e){}}
+function persist(){try{if(S.i>4){localStorage.removeItem(STORE);return}localStorage.setItem(STORE,JSON.stringify({a:S.a,i:S.i,max:S.max,c:S.c,n:S.n,ok:S.ok}))}catch(e){}}
+function restore(){try{const r=JSON.parse(localStorage.getItem(STORE)||"null");if(!r||typeof r!=="object")return;S.a=(r.a&&typeof r.a==="object")?r.a:{};S.c=typeof r.c==="string"?r.c:"";S.n=typeof r.n==="string"?r.n:"";S.ok=false;S.max=Number.isInteger(r.max)?Math.min(r.max,4):0;S.i=Number.isInteger(r.i)?Math.max(-1,Math.min(r.i,4)):-1}catch(e){}}
 function clearStore(){try{localStorage.removeItem(STORE)}catch(e){}}
 const isEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const isPhone=v=>{const t=v.replace(/[\u0660-\u0669]/g,c=>String.fromCharCode(c.charCodeAt(0)-1584)).replace(/[\u06F0-\u06F9]/g,c=>String.fromCharCode(c.charCodeAt(0)-1776));const d=t.replace(/[^\d]/g,"");return /^[+()\d\s-]+$/.test(t)&&d.length>=8&&d.length<=15};
 const isContact=v=>isEmail(v)||isPhone(v);
+function sourceTag(){try{const u=new URLSearchParams(location.search);const utm=(u.get("utm_source")||"").trim();if(utm)return utm.slice(0,24);const r=document.referrer;if(!r)return "مباشر";const h=new URL(r).hostname.replace(/^www\./,"");if(/wa\.me|whatsapp/.test(h))return "واتساب";if(/t\.me|telegram/.test(h))return "تيليجرام";if(/linkedin/.test(h))return "لينكدإن";if(/facebook|fb\./.test(h))return "فيسبوك";if(/instagram/.test(h))return "إنستجرام";if(/google/.test(h))return "جوجل";if(/github/.test(h))return "جيت هاب";if(h===location.hostname)return "من الموقع";return h.slice(0,30)}catch(e){return "مباشر"}}
+function deviceTag(){const u=navigator.userAgent;if(/iPhone/.test(u))return "آيفون";if(/iPad/.test(u))return "آيباد";if(/Android/.test(u))return "أندرويد";if(/Windows/.test(u))return "ويندوز";if(/Macintosh/.test(u))return "ماك";if(/Linux/.test(u))return "لينكس";return "جهاز تاني"}
 function el(t,x,p={},to=m){const e=Object.assign(document.createElement(t),p);if(x)e.textContent=x;to.append(e);return e}
 const btn=(t,f,to,c="")=>el("button",t,{type:"button",onclick:f,className:c},to);
 const arr=v=>Array.isArray(v)?v:(v?[v]:[]);
@@ -614,16 +616,19 @@ function last(){
     card.append(TIME[k][1]);
   });
   el("p","ابعت إجاباتك عشان يظهرلك برومبت AI المتفصّل عليك وخطوتك الجاية:",{className:"hint"});
+  const nm=el("input","",{value:S.n||"",maxLength:60,placeholder:"اسمك (مطلوب)",ariaLabel:"اسمك",oninput:e=>{S.n=e.target.value;err.textContent="";persist()}});
   const ct=el("input","",{value:S.c,maxLength:120,placeholder:"إيميلك أو رقمك لو تحب توصلك الخريطة (اختياري)",ariaLabel:"إيميلك أو رقمك للتواصل الاختياري",oninput:e=>{S.c=e.target.value;err.textContent="";persist()}});
   const hp=el("input","",{className:"hp",tabIndex:-1,autocomplete:"off",ariaHidden:"true"});
   const l=el("label","",{className:"ck"});
   const err=el("p","",{className:"err",role:"alert"});
   const ck=el("input","",{type:"checkbox",checked:S.ok,onchange:e=>{S.ok=e.target.checked;if(S.ok){l.classList.remove("bad");err.textContent=""}persist()}},l);
   const span=el("span","",{},l);
-  span.append("أوافق على حفظ إجاباتي، والتواصل لو سيبت إيميلي أو رقمي.\nوتقدر تطلب مسح بياناتك في أي وقت.");
+  span.append("أوافق على حفظ إجاباتي واسمي، والتواصل لو سيبت إيميلي أو رقمي.\nوتقدر تطلب مسح بياناتك في أي وقت.");
   const n=el("nav");
   btn("رجوع",()=>go(3),n);
   const send=btn("إرسال وظهور برومبتك",async()=>{
+    const nmv=(S.n||"").trim();
+    if(!nmv){err.textContent="اكتب اسمك الأول عشان نعرف مين رد.\nمش هيظهر لحد.";nm.focus();return}
     const cv=(S.c||"").trim();
     if(cv&&!isContact(cv)){err.textContent="لو حطيت إيميل أو رقم، اتأكد إنه مكتوب صح.\nأو سيب الخانة فاضية.";ct.focus();return}
     if(!S.ok){l.classList.add("bad");err.textContent="علّم على خانة الموافقة الأول.\nوبعدها اضغط إرسال.";ck.focus();return}
@@ -636,7 +641,7 @@ function last(){
       tried:fmt(S.a.tried),
       tried_note:S.a.tried_note||"",
       gain:fmt(S.a.gain),
-      contact:S.c,
+      contact:[nmv].concat(cv?[cv]:[]).concat(["من "+sourceTag(),deviceTag()]).join(" · "),
       website:hp.value
     };
     try{
@@ -724,7 +729,7 @@ function thanks(){
   const sa=el("div","",{className:"sub-actions"});
   el("a","استكشف أنظمة Artelligence ↗",{href:"https://ahmedissamramadan.github.io/",target:"_blank",rel:"noopener",className:"btn-soft full"},dr);
   btn("رجوع لتعديل إجاباتي",()=>go(4),sa);
-  btn("تجربة جديدة",()=>{clearStore();S={a:{},i:-1,max:0,c:"",ok:false};go(-1)},sa);
+  btn("تجربة جديدة",()=>{clearStore();S={a:{},i:-1,max:0,c:"",n:"",ok:false};go(-1)},sa);
 }
 restore();draw();
 </script></body></html>
