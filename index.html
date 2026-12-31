@@ -448,7 +448,7 @@ function persist(){try{if(S.i>4){localStorage.removeItem(STORE);return}localStor
 function restore(){try{const r=JSON.parse(localStorage.getItem(STORE)||"null");if(!r||typeof r!=="object")return;S.a=(r.a&&typeof r.a==="object")?r.a:{};S.c=typeof r.c==="string"?r.c:"";S.ok=false;S.max=Number.isInteger(r.max)?Math.min(r.max,4):0;S.i=Number.isInteger(r.i)?Math.max(-1,Math.min(r.i,4)):-1}catch(e){}}
 function clearStore(){try{localStorage.removeItem(STORE)}catch(e){}}
 const isEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-const isPhone=v=>{const d=v.replace(/[^\d]/g,"");return /^[+()\d\s-]+$/.test(v)&&d.length>=8&&d.length<=15};
+const isPhone=v=>{const t=v.replace(/[\u0660-\u0669]/g,c=>String.fromCharCode(c.charCodeAt(0)-1584)).replace(/[\u06F0-\u06F9]/g,c=>String.fromCharCode(c.charCodeAt(0)-1776));const d=t.replace(/[^\d]/g,"");return /^[+()\d\s-]+$/.test(t)&&d.length>=8&&d.length<=15};
 const isContact=v=>isEmail(v)||isPhone(v);
 function el(t,x,p={},to=m){const e=Object.assign(document.createElement(t),p);if(x)e.textContent=x;to.append(e);return e}
 const btn=(t,f,to,c="")=>el("button",t,{type:"button",onclick:f,className:c},to);
@@ -620,7 +620,7 @@ function last(){
   const err=el("p","",{className:"err",role:"alert"});
   const ck=el("input","",{type:"checkbox",checked:S.ok,onchange:e=>{S.ok=e.target.checked;if(S.ok){l.classList.remove("bad");err.textContent=""}persist()}},l);
   const span=el("span","",{},l);
-  span.append("أوافق على حفظ إجاباتي، والتواصل لو سيبت إيميلي.\nوتقدر تطلب مسح بياناتك في أي وقت.");
+  span.append("أوافق على حفظ إجاباتي، والتواصل لو سيبت إيميلي أو رقمي.\nوتقدر تطلب مسح بياناتك في أي وقت.");
   const n=el("nav");
   btn("رجوع",()=>go(3),n);
   const send=btn("إرسال وظهور برومبتك",async()=>{
